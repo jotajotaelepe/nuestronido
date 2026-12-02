@@ -1,0 +1,381 @@
+{
+  "sections": {
+    "hero": {
+      "type": "nn-split-hero",
+      "settings": {
+        "background": "#FAF8E1",
+        "eyebrow": "Espacios habitables · Para inversionistas",
+        "heading": "Es inventario, no decoración.",
+        "text": "<p>Paquetes completos para Airbnb y renta corta: se ven bien en la foto de la plataforma, aguantan rotación alta y te dejan flujo libre para lo que sí sube tu tarifa por noche.</p>",
+        "button_label": "Cotizar mi propiedad",
+        "button_link": "/pages/airbnb#cotiza",
+        "button2_label": "Ver paquetes",
+        "button2_link": "/pages/airbnb#paquetes",
+        "meta": "Cotización en menos de 24 hrs · Factura y precio por volumen",
+        "image": "shopify://shop_images/5df81d9524a996e037869e4631cca763.png"
+      }
+    },
+    "cifras": {
+      "type": "nn-stats",
+      "settings": {
+        "background": "#938067"
+      },
+      "blocks": {
+        "s_1": {
+          "type": "stat",
+          "settings": {
+            "value": "72 hrs",
+            "label": "de la orden a la entrega en CDMX"
+          }
+        },
+        "s_2": {
+          "type": "stat",
+          "settings": {
+            "value": "1 sola factura",
+            "label": "por todo el paquete, deducible"
+          }
+        },
+        "s_3": {
+          "type": "stat",
+          "settings": {
+            "value": "12 meses",
+            "label": "de garantía y refacciones"
+          }
+        },
+        "s_4": {
+          "type": "stat",
+          "settings": {
+            "value": "-40%",
+            "label": "vs. amueblar pieza por pieza"
+          }
+        }
+      },
+      "block_order": [
+        "s_1",
+        "s_2",
+        "s_3",
+        "s_4"
+      ]
+    },
+    "paquetes": {
+      "type": "nn-cards",
+      "settings": {
+        "anchor": "paquetes",
+        "heading": "Elige por tipo de propiedad",
+        "text": "Cada paquete está armado para que la propiedad quede publicable el mismo día que se entrega. Puedes cambiar piezas antes de confirmar.",
+        "background": "#FFFFFF",
+        "style": "outline",
+        "columns": 3,
+        "image_ratio": "landscape",
+        "link_style": "button",
+        "footer": "<p><a href=\"#cotiza\">¿Tienes más de una propiedad? Pide cotización por volumen →</a></p>"
+      },
+      "blocks": {
+        "p_1": {
+          "type": "card",
+          "settings": {
+            "product": "paquete-studio-loft",
+            "image": "shopify://shop_images/4804b0bfabca24733aad903bb1017371.png",
+            "title": "Studio / Loft",
+            "aside": "Hasta 45 m²",
+            "price_prefix": "Desde",
+            "price": "$18,900 MXN",
+            "text": "<p>o 18 MSI · IVA incluido · factura disponible</p><p>Sofá cama · mesa 2 personas · 2 sillas · buró · tapete · cortinas · luminarias · textiles</p>",
+            "link_label": "Ver qué incluye"
+          }
+        },
+        "p_2": {
+          "type": "card",
+          "settings": {
+            "product": "paquete-1-recamara",
+            "image": "shopify://shop_images/6f16030efe0771154fc742657a27cead.png",
+            "badge": "El más pedido",
+            "highlight": true,
+            "title": "1 recámara",
+            "aside": "45 – 70 m²",
+            "price_prefix": "Desde",
+            "price": "$29,900 MXN",
+            "text": "<p>o 18 MSI · IVA incluido · factura disponible</p><p>Sala 2 plazas · comedor 4 · base + colchón · burós · cómoda · tapetes · iluminación · textiles</p>",
+            "link_label": "Ver qué incluye"
+          }
+        },
+        "p_3": {
+          "type": "card",
+          "settings": {
+            "product": "paquete-2-recamaras",
+            "image": "shopify://shop_images/31a12bc4f73d4f8d712bb515f17864ea.jpg",
+            "title": "2 recámaras",
+            "aside": "70 – 100 m²",
+            "price_prefix": "Desde",
+            "price": "$44,900 MXN",
+            "text": "<p>o 18 MSI · IVA incluido · factura disponible</p><p>Sala 3 plazas · comedor 6 · 2 recámaras completas · escritorio · tapetes · iluminación · textiles</p>",
+            "link_label": "Ver qué incluye"
+          }
+        }
+      },
+      "block_order": [
+        "p_1",
+        "p_2",
+        "p_3"
+      ]
+    },
+    "pasos": {
+      "type": "nn-features",
+      "settings": {
+        "layout": "steps",
+        "background": "#F3EFA8",
+        "heading": "Cómo funciona"
+      },
+      "blocks": {
+        "f_1": {
+          "type": "feature",
+          "settings": {
+            "title": "Nos cuentas de la propiedad",
+            "text": "<p>Metros, número de cuartos, ciudad y para cuándo la necesitas lista.</p>"
+          }
+        },
+        "f_2": {
+          "type": "feature",
+          "settings": {
+            "title": "Te mandamos la propuesta",
+            "text": "<p>Selección con render de cómo queda, precio cerrado y fecha de entrega.</p>"
+          }
+        },
+        "f_3": {
+          "type": "feature",
+          "settings": {
+            "title": "Ajustas y confirmas",
+            "text": "<p>Cambias las piezas que quieras. Pagas de contado, a MSI o con transferencia.</p>"
+          }
+        },
+        "f_4": {
+          "type": "feature",
+          "settings": {
+            "title": "Entregamos e instalamos",
+            "text": "<p>Un solo envío, armado incluido, cajas retiradas. Lista para fotografiar.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f_1",
+        "f_2",
+        "f_3",
+        "f_4"
+      ]
+    },
+    "numero": {
+      "type": "nn-list-media",
+      "settings": {
+        "background": "#FFFFFF",
+        "image_side": "left",
+        "heading": "Pensado para el número, no para el catálogo",
+        "image_1": "shopify://shop_images/a24686d3fbd1b7c306a9b9827dcb0fa5.jpg",
+        "image_2": "shopify://shop_images/399a0ff70adf3362ef5af72713b25d30.jpg"
+      },
+      "blocks": {
+        "i_1": {
+          "type": "item",
+          "settings": {
+            "title": "Materiales que aguantan rotación",
+            "text": "Cubiertas lavables, herrajes reforzados y telas que resisten limpieza frecuente."
+          }
+        },
+        "i_2": {
+          "type": "item",
+          "settings": {
+            "title": "Se ve amplio en fotos",
+            "text": "Piezas de perfil bajo y tonos claros: el cuarto se lee más grande en la plataforma."
+          }
+        },
+        "i_3": {
+          "type": "item",
+          "settings": {
+            "title": "Reemplazo rápido",
+            "text": "Si algo se rompe entre huéspedes, mandamos la pieza sin que tengas que bloquear fechas."
+          }
+        },
+        "i_4": {
+          "type": "item",
+          "settings": {
+            "title": "Factura y deducción",
+            "text": "Facturamos el paquete completo con tus datos fiscales, listo para tu contador."
+          }
+        },
+        "i_5": {
+          "type": "item",
+          "settings": {
+            "title": "Precio por volumen",
+            "text": "A partir de 3 propiedades el precio baja y el gestor de cuenta es directo."
+          }
+        }
+      },
+      "block_order": [
+        "i_1",
+        "i_2",
+        "i_3",
+        "i_4",
+        "i_5"
+      ]
+    },
+    "cotiza": {
+      "type": "nn-form",
+      "settings": {
+        "anchor": "cotiza",
+        "background": "#FAF8E1",
+        "heading": "Cotiza tu propiedad",
+        "text": "<p>Contesta seis campos y te mandamos una propuesta con render, precio cerrado y fecha de entrega en menos de 24 horas hábiles.</p>",
+        "note": "<p><a href=\"https://wa.me/525500000000\">¿Prefieres hablarlo? WhatsApp 55 0000 0000</a></p>",
+        "button_label": "Pedir mi cotización",
+        "legal": "Al enviar aceptas nuestro aviso de privacidad. No compartimos tus datos."
+      },
+      "blocks": {
+        "fld_1": {
+          "type": "field",
+          "settings": {
+            "label": "Nombre",
+            "type": "text",
+            "placeholder": "Tu nombre",
+            "required": true
+          }
+        },
+        "fld_2": {
+          "type": "field",
+          "settings": {
+            "label": "WhatsApp",
+            "type": "tel",
+            "placeholder": "55 0000 0000"
+          }
+        },
+        "fld_3": {
+          "type": "field",
+          "settings": {
+            "label": "Ciudad",
+            "type": "text",
+            "placeholder": "CDMX"
+          }
+        },
+        "fld_4": {
+          "type": "field",
+          "settings": {
+            "label": "Tipo de propiedad",
+            "type": "select",
+            "options": "1 recámara, Studio / Loft, 2 recámaras, Otra"
+          }
+        },
+        "fld_5": {
+          "type": "field",
+          "settings": {
+            "label": "Metros cuadrados",
+            "type": "number",
+            "placeholder": "55 m²"
+          }
+        },
+        "fld_6": {
+          "type": "field",
+          "settings": {
+            "label": "¿Cuántas propiedades?",
+            "type": "select",
+            "options": "1, 2, 3 a 5, Más de 5"
+          }
+        },
+        "fld_7": {
+          "type": "field",
+          "settings": {
+            "label": "Correo",
+            "type": "email",
+            "placeholder": "tu@correo.com",
+            "full": true
+          }
+        },
+        "fld_8": {
+          "type": "field",
+          "settings": {
+            "label": "¿Para cuándo la necesitas lista?",
+            "type": "select",
+            "options": "Lo antes posible, Diciembre 2026, Enero 2027, Febrero 2027, Más adelante",
+            "full": true
+          }
+        }
+      },
+      "block_order": [
+        "fld_1",
+        "fld_2",
+        "fld_3",
+        "fld_4",
+        "fld_5",
+        "fld_6",
+        "fld_7",
+        "fld_8"
+      ]
+    },
+    "faq": {
+      "type": "nn-faq",
+      "settings": {
+        "background": "#FFFFFF",
+        "heading": "Preguntas frecuentes",
+        "open_first": false
+      },
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo cambiar piezas del paquete?",
+            "answer": "<p>Sí. Te mandamos la propuesta, cambias las piezas que quieras y hasta entonces confirmas.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Entregan fuera de CDMX?",
+            "answer": "<p>Sí. En CDMX y Zona Metropolitana entregamos en 72 horas hábiles; en el resto del país, de 5 a 7 días.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo funciona la garantía si un huésped daña algo?",
+            "answer": "<p>La garantía de 12 meses cubre estructura y herrajes. Si algo se rompe entre huéspedes, mandamos la pieza de reemplazo sin que tengas que bloquear fechas.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo facturar a nombre de mi empresa?",
+            "answer": "<p>Sí. Facturamos el paquete completo con tus datos fiscales, listo para tu contador.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "¿Ofrecen instalación y retiro de cajas?",
+            "answer": "<p>Sí. Un solo envío, armado incluido y cajas retiradas: la propiedad queda lista para fotografiar.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué pasa si algo no cabe?",
+            "answer": "<p>Tienes 30 días para devolver: si no cupo o no era lo que esperabas, se recoge sin costo.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "cifras",
+    "paquetes",
+    "pasos",
+    "numero",
+    "cotiza",
+    "faq"
+  ]
+}
