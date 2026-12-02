@@ -1,0 +1,28 @@
+{%- comment -%}
+  Page hero (Figma "08 · Acerca de la marca", top): eyebrow, large statement, full-width photo below.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="nn-page-hero" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-wrap nn-page-hero__text">
+    {%- if s.eyebrow != blank -%}<p class="nn-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+    <h1 class="nn-page-hero__title">{{ s.heading }}</h1>
+  </div>
+  <div class="nn-page-hero__media">
+    {%- render 'nn-image', image: s.image, fallback: s.fallback_asset, alt: s.image.alt, sizes: '100vw', eager: true -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN · Encabezado de página",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#FFFFFF" },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Acerca de Nuestro Nido" },
+    { "type": "textarea", "id": "heading", "label": "Título", "default": "Creemos que tu primer espacio merece muebles que te gusten hoy, no algún día." },
+    { "type": "image_picker", "id": "image", "label": "Imagen" },
+    { "type": "text", "id": "fallback_asset", "label": "Imagen provisional (archivo en assets)", "default": "nn-demo-hero-comedor.jpg", "info": "Se usa sólo si no eliges una imagen." }
+  ],
+  "presets": [{ "name": "NN · Encabezado de página" }]
+}
+{% endschema %}

@@ -149,6 +149,13 @@ body {
   letter-spacing: var(--nn-tracking-nav);
 }
 
+/* Figma fits all 8 top-level items at 1440px; Horizon's default gap pushed Contacto into "More". */
+@media screen and (min-width: 990px) {
+  .header .menu-list {
+    --menu-horizontal-gap: 16px;
+  }
+}
+
 /* Mega menu panel (Figma B–E) */
 /* One flat panel with a hairline, no shadow: Horizon's underlay shadow plus ours stacked into
    a grey gradient under the open menu. */
@@ -555,8 +562,8 @@ body {
   }
 
   .nn-footer__top {
-    flex-direction: column-reverse;
-    gap: 40px;
+    flex-direction: column;
+    gap: 32px;
   }
 
   .nn-footer__isotipo {
@@ -751,7 +758,12 @@ body {
 .nn-pillar__title { margin: 0 0 8px; }
 .nn-pillar__text, .nn-pillar__text p { margin: 0; font-size: 14px; line-height: 1.5; color: color-mix(in srgb, var(--nn-color-tinta) 75%, transparent); }
 @media screen and (max-width: 989px) { .nn-pillars__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; } }
-@media screen and (max-width: 480px) { .nn-pillars__list { grid-template-columns: 1fr; } }
+@media screen and (max-width: 480px) {
+  .nn-pillars__list { gap: 32px 16px; }
+  .nn-pillar__art { width: 88px; height: 80px; margin-block-end: 12px; }
+  .nn-pillar__number { margin-block-end: 10px; }
+  .nn-pillar__text, .nn-pillar__text p { font-size: 13px; }
+}
 
 /* nn-tiles */
 .nn-tiles__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; }
@@ -825,3 +837,67 @@ body {
 .nn-review__meta { color: var(--nn-color-gris-600); }
 .nn-review__verified { color: var(--nn-color-verde); font-size: 11px; }
 @media screen and (max-width: 989px) { .nn-reviews__track { grid-auto-columns: 85%; gap: 24px; } .nn-reviews__summary { width: 100%; } .nn-reviews__arrows { margin-inline-start: auto; } }
+
+/* ───────────────── Page sections (About & co: nn-page-hero, nn-statement, nn-media-text, nn-features, nn-quote, nn-team, nn-channels) ───────────────── */
+.nn-page-hero, .nn-statement, .nn-media-text, .nn-features, .nn-quote, .nn-team, .nn-channels { background: var(--nn-section-bg, transparent); }
+.nn-eyebrow { margin: 0 0 12px; font-size: 14px; color: var(--nn-color-gris-600); letter-spacing: var(--nn-tracking-body); }
+
+.nn-page-hero__text { padding-block: var(--nn-space-6) var(--nn-space-5); }
+.nn-page-hero__title { margin: 0; max-width: 18ch; font-size: var(--font-size--h1); font-weight: 400; line-height: 1.08; letter-spacing: -0.05em; }
+.nn-page-hero__media { aspect-ratio: 1440 / 560; overflow: hidden; background: var(--nn-color-placeholder); }
+.nn-page-hero__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.nn-statement__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.nn-statement__isotipo { width: 96px; height: auto; color: var(--nn-color-taupe); margin-block-end: var(--nn-space-3); }
+.nn-statement__title { margin: 0 0 var(--nn-space-3); font-size: var(--font-size--h2); font-weight: 400; line-height: 1.1; letter-spacing: -0.05em; }
+.nn-statement__text { max-width: 62ch; font-size: 14px; line-height: 1.55; }
+.nn-statement__text p { margin: 0 0 12px; }
+.nn-statement__text p + p { color: var(--nn-color-gris-600); }
+
+.nn-media-text__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--nn-space-6); align-items: center; }
+.nn-media-text--reverse .nn-media-text__media { order: 2; }
+.nn-media-text__media { aspect-ratio: 1 / 0.85; overflow: hidden; border-radius: 4px; background: var(--nn-color-placeholder); }
+.nn-media-text__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nn-media-text__body .nn-section-head__title { margin-block-end: var(--nn-space-3); }
+.nn-media-text__text { max-width: 58ch; font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--nn-color-tinta) 80%, transparent); }
+.nn-media-text__text p { margin: 0 0 12px; }
+
+.nn-features__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--nn-features-cols), minmax(0, 1fr)); gap: var(--nn-space-3); }
+.nn-feature__title { margin: 0 0 8px; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+.nn-feature__text, .nn-feature__text p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--nn-color-gris-600); }
+.nn-features--cards .nn-feature { background: var(--nn-color-blanco); border-radius: var(--nn-radius-card); padding: var(--nn-space-3); }
+.nn-feature__number { display: block; margin-block-end: 8px; font-size: 14px; color: var(--nn-color-taupe); }
+.nn-features--lines .nn-features__list { gap: var(--nn-space-4); }
+.nn-features--lines .nn-feature { border-block-start: 1px solid var(--nn-color-tinta); padding-block-start: var(--nn-space-2); }
+
+.nn-quote { color: var(--nn-color-blanco); }
+.nn-quote__text { margin: 0 auto; max-width: 30ch; padding: 0; border: 0; text-align: center; font-size: var(--font-size--h2); font-weight: 400; font-style: normal; line-height: 1.2; letter-spacing: -0.04em; }
+
+.nn-team__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--nn-space-3); }
+.nn-team__media { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 4px; background: var(--nn-color-placeholder); margin-block-end: var(--nn-space-2); }
+.nn-team__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nn-team__area { margin: 0 0 4px; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+.nn-team__name { margin: 0; font-size: 13px; color: var(--nn-color-gris-600); }
+
+.nn-channels__inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--nn-space-4); }
+.nn-channels__title { margin: 0; font-size: var(--font-size--h3); font-weight: 400; letter-spacing: -0.04em; }
+.nn-channels__list { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--nn-space-2); }
+.nn-channels__item { display: flex; align-items: center; justify-content: center; min-height: 72px; padding: 0 16px; border: 1px solid var(--nn-color-linea); border-radius: var(--nn-radius-card); color: var(--nn-color-tinta); text-decoration: none; font-size: 15px; transition: border-color 0.2s ease; }
+a.nn-channels__item:hover { border-color: var(--nn-color-tinta); }
+.nn-channels__button { display: inline-flex; align-items: center; min-height: var(--nn-tap-target); padding: 0 28px; border-radius: var(--nn-radius-pill); background: var(--nn-color-verde); color: var(--nn-color-blanco); text-decoration: none; font-size: 14px; letter-spacing: var(--nn-tracking-button); }
+.nn-channels__button:hover { background: color-mix(in srgb, var(--nn-color-verde) 85%, black); }
+
+@media screen and (max-width: 989px) {
+  .nn-media-text__grid { grid-template-columns: 1fr; gap: var(--nn-space-4); }
+  .nn-media-text--reverse .nn-media-text__media { order: 0; }
+  .nn-features__list, .nn-team__list, .nn-channels__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nn-page-hero__media { aspect-ratio: 4 / 3; }
+}
+@media screen and (max-width: 749px) {
+  .nn-page-hero__text { padding-block: var(--nn-space-4) var(--nn-space-3); }
+  .nn-features--cards .nn-features__list { grid-template-columns: 1fr; gap: 12px; }
+  .nn-features--lines .nn-features__list { gap: var(--nn-space-3) var(--nn-space-2); }
+  .nn-team__list { gap: var(--nn-space-3) var(--nn-space-2); }
+  .nn-channels__item { min-height: 56px; font-size: 14px; }
+  .nn-quote__text { font-size: 1.6rem; }
+}

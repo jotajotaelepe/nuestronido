@@ -1,0 +1,19 @@
+{%- comment -%} Full-width quote band (Figma About, taupe). {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="nn-quote nn-section-spacing" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-wrap">
+    <blockquote class="nn-quote__text">{{ s.quote }}</blockquote>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN · Cita",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#938067" },
+    { "type": "textarea", "id": "quote", "label": "Cita", "default": "“Si tú tienes claro cómo quieres vivir, nosotros tenemos el compromiso de que tus muebles no sea el obstáculo.”" }
+  ],
+  "presets": [{ "name": "NN · Cita" }]
+}
+{% endschema %}

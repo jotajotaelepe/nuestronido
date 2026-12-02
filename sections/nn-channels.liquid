@@ -1,0 +1,42 @@
+{%- comment -%} "También nos encuentras en" (Figma About): centered title, outlined channel boxes, green pill button. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="nn-channels nn-section-spacing" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-wrap nn-channels__inner">
+    <h2 class="nn-channels__title">{{ s.heading }}</h2>
+    <ul class="nn-channels__list" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}
+            <a class="nn-channels__item" href="{{ block.settings.link }}">{{ block.settings.label }}</a>
+          {%- else -%}
+            <span class="nn-channels__item">{{ block.settings.label }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.button_label != blank -%}
+      <a class="nn-channels__button" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN · Canales",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#FFFFFF" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "También nos encuentras en" },
+    { "type": "text", "id": "button_label", "label": "Botón", "default": "Explora el catálogo completo" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón" }
+  ],
+  "blocks": [
+    { "type": "channel", "name": "Canal", "settings": [
+      { "type": "text", "id": "label", "label": "Nombre", "default": "Mercado Libre" },
+      { "type": "url", "id": "link", "label": "Enlace" }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "NN · Canales" }]
+}
+{% endschema %}
