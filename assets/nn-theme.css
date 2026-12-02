@@ -151,8 +151,8 @@ body {
 
 /* Figma fits all 8 top-level items at 1440px; Horizon's default gap pushed Contacto into "More". */
 @media screen and (min-width: 990px) {
-  .header .menu-list {
-    --menu-horizontal-gap: 16px;
+  .header .menu-list__link-title {
+    padding-inline: 7px;
   }
 }
 

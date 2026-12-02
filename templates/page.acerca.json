@@ -6,7 +6,8 @@
         "background": "#FFFFFF",
         "eyebrow": "Acerca de Nuestro Nido",
         "heading": "Creemos que tu primer espacio merece muebles que te gusten hoy, no algún día.",
-        "fallback_asset": "nn-demo-banner-sofa.jpg"
+        "fallback_asset": "nn-demo-banner-sofa.jpg",
+        "image": "shopify://shop_images/3b1522f786cf9e2653a2a324badbaca0.jpg"
       }
     },
     "statement": {
@@ -26,7 +27,8 @@
         "image_side": "left",
         "eyebrow": "Nuestra historia",
         "heading": "Cómo empezó",
-        "text": "<p>Empezamos vendiendo comedores en marketplace, resolviendo el problema más específico que encontramos: nadie hacía mesas pensadas para departamentos de menos de 60 metros. Las que cabían se veían baratas y las que se veían bien no cabían.</p><p>De ahí salió todo lo demás. Cada categoría que abrimos empieza igual: encontramos dónde la gente se está atorando, y diseñamos la pieza que resuelve exactamente eso.</p><p>Hoy amueblamos departamentos completos, propiedades de renta corta y negocios que están arrancando — con el mismo criterio del primer día.</p>"
+        "text": "<p>Empezamos vendiendo comedores en marketplace, resolviendo el problema más específico que encontramos: nadie hacía mesas pensadas para departamentos de menos de 60 metros. Las que cabían se veían baratas y las que se veían bien no cabían.</p><p>De ahí salió todo lo demás. Cada categoría que abrimos empieza igual: encontramos dónde la gente se está atorando, y diseñamos la pieza que resuelve exactamente eso.</p><p>Hoy amueblamos departamentos completos, propiedades de renta corta y negocios que están arrancando — con el mismo criterio del primer día.</p>",
+        "image": "shopify://shop_images/bb0a82b0cdb9a2a540cb5705c61e860a.png"
       }
     },
     "criterios": {
@@ -131,7 +133,8 @@
           "settings": {
             "area": "Diseño de producto",
             "name": "Nombre · Rol",
-            "fallback_asset": "nn-demo-set-nido.jpg"
+            "fallback_asset": "nn-demo-set-nido.jpg",
+            "image": "shopify://shop_images/3d41a473e0690e5813ba8ac36db9444f.jpg"
           }
         },
         "p2": {
@@ -139,7 +142,8 @@
           "settings": {
             "area": "Logística y entregas",
             "name": "Nombre · Rol",
-            "fallback_asset": "nn-demo-sofa-alba.jpg"
+            "fallback_asset": "nn-demo-sofa-alba.jpg",
+            "image": "shopify://shop_images/4d114ce3935abd7e6bf279d8cf3491da.jpg"
           }
         },
         "p3": {
@@ -147,7 +151,8 @@
           "settings": {
             "area": "Atención a cliente",
             "name": "Nombre · Rol",
-            "fallback_asset": "nn-demo-desayunador.jpg"
+            "fallback_asset": "nn-demo-desayunador.jpg",
+            "image": "shopify://shop_images/6506ebf416278c9b73b0e0b250bf0089.jpg"
           }
         },
         "p4": {
@@ -155,7 +160,8 @@
           "settings": {
             "area": "Taller y control de calidad",
             "name": "Nombre · Rol",
-            "fallback_asset": "nn-demo-mesa-luna.jpg"
+            "fallback_asset": "nn-demo-mesa-luna.jpg",
+            "image": "shopify://shop_images/4d5f239a060a15bb2ab0d18ab4648cf7.png"
           }
         }
       },
