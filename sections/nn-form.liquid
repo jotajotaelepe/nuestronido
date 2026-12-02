@@ -1,0 +1,137 @@
+{%- comment -%}
+  Text column + white form card (Figma AirBNB "Cotiza tu propiedad", Mayoreo "Abre tu cuenta mayorista",
+  Atención "Rastrea tu pedido" and "Genera tu factura").
+  Sends through Shopify's contact form (lands in the store's inbox) unless "Enviar a" is set,
+  then it's a plain GET form to that URL. Field blocks: text, email, tel, number, select, textarea, checkbox,
+  or a small step heading inside the card.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section id="{{ s.anchor | default: section.id }}" class="nn-form nn-section-spacing{% if s.form_side == 'left' %} nn-form--reverse{% endif %}" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-wrap nn-form__grid">
+    <div class="nn-form__intro">
+      {%- if s.eyebrow != blank -%}<p class="nn-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="nn-section-head__title">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<div class="nn-form__text">{{ s.text }}</div>{%- endif -%}
+      {%- if s.checks != blank -%}
+        <ul class="nn-checks" role="list">
+          {%- assign nn_checks = s.checks | newline_to_br | split: '<br />' -%}
+          {%- for c in nn_checks -%}{%- assign cc = c | strip -%}{%- if cc != blank -%}<li>{{ cc }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if s.note != blank -%}<div class="nn-form__note">{{ s.note }}</div>{%- endif -%}
+    </div>
+    <div class="nn-form__card">
+      {%- if s.card_title != blank -%}<h3 class="nn-form__card-title">{{ s.card_title }}</h3>{%- endif -%}
+      {%- capture nn_fields -%}
+        <div class="nn-form__fields">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign b = block.settings
+              assign nn_id = 'nn-f-' | append: block.id
+              assign nn_name = 'contact[' | append: b.label | append: ']'
+              if b.type == 'email'
+                assign nn_name = 'contact[email]'
+              endif
+              if s.action_url != blank
+                assign nn_name = b.param | default: b.label | handleize
+              endif
+            -%}
+            {%- case b.type -%}
+              {%- when 'heading' -%}
+                <p class="nn-form__step" {{ block.shopify_attributes }}>{{ b.label }}</p>
+              {%- when 'checkbox' -%}
+                <label class="nn-form__check nn-form__field--full" {{ block.shopify_attributes }}>
+                  <input type="checkbox" name="{{ nn_name }}" value="Sí"> <span>{{ b.label }}</span>
+                </label>
+              {%- else -%}
+                <div class="nn-form__field{% if b.full %} nn-form__field--full{% endif %}" {{ block.shopify_attributes }}>
+                  <label for="{{ nn_id }}">{{ b.label }}</label>
+                  {%- if b.type == 'select' -%}
+                    <select id="{{ nn_id }}" name="{{ nn_name }}">
+                      {%- assign nn_opts = b.options | split: ',' -%}
+                      {%- for o in nn_opts -%}<option>{{ o | strip }}</option>{%- endfor -%}
+                    </select>
+                  {%- elsif b.type == 'textarea' -%}
+                    <textarea id="{{ nn_id }}" name="{{ nn_name }}" rows="3" placeholder="{{ b.placeholder }}"></textarea>
+                  {%- else -%}
+                    <input id="{{ nn_id }}" type="{{ b.type }}" name="{{ nn_name }}" placeholder="{{ b.placeholder }}" {% if b.required or b.type == 'email' %}required{% endif %}>
+                  {%- endif -%}
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      {%- endcapture -%}
+      {%- if s.action_url != blank -%}
+        <form action="{{ s.action_url }}" method="get" class="nn-form__form">
+          {{ nn_fields }}
+          <button type="submit" class="nn-button {% if s.button_style == 'dark' %}nn-button--dark{% else %}nn-button--primary{% endif %} nn-form__submit">{{ s.button_label }}</button>
+        </form>
+      {%- else -%}
+        {%- form 'contact', id: section.id, class: 'nn-form__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="nn-form__ok" role="status">{{ s.success }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}<div class="nn-form__error">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <input type="hidden" name="contact[Formulario]" value="{{ s.heading | escape }}">
+          {{ nn_fields }}
+          <button type="submit" class="nn-button {% if s.button_style == 'dark' %}nn-button--dark{% else %}nn-button--primary{% endif %} nn-form__submit">{{ s.button_label }}</button>
+        {%- endform -%}
+      {%- endif -%}
+      {%- if s.steps != blank -%}
+        {%- assign nn_steps = s.steps | split: ',' -%}
+        <ol class="nn-stepper" role="list">
+          {%- for st in nn_steps -%}
+            <li class="{% if forloop.index <= s.steps_done %}is-done{% endif %}">{{ st | strip }}</li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+      {%- if s.legal != blank -%}<p class="nn-form__legal">{{ s.legal }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN · Formulario",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#FAF8E1" },
+    { "type": "select", "id": "form_side", "label": "Formulario", "default": "right", "options": [
+      { "value": "right", "label": "Derecha" }, { "value": "left", "label": "Izquierda" }
+    ] },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Cotiza tu propiedad" },
+    { "type": "richtext", "id": "text", "label": "Texto" },
+    { "type": "textarea", "id": "checks", "label": "Lista con palomitas", "info": "Una por línea." },
+    { "type": "richtext", "id": "note", "label": "Nota" },
+    { "type": "text", "id": "card_title", "label": "Título de la tarjeta" },
+    { "type": "text", "id": "button_label", "label": "Botón", "default": "Enviar" },
+    { "type": "select", "id": "button_style", "label": "Color del botón", "default": "primary", "options": [
+      { "value": "primary", "label": "Verde" }, { "value": "dark", "label": "Oscuro" }
+    ] },
+    { "type": "text", "id": "success", "label": "Mensaje de enviado", "default": "¡Gracias! Te contestamos en menos de 24 hrs hábiles." },
+    { "type": "text", "id": "legal", "label": "Texto legal" },
+    { "type": "text", "id": "steps", "label": "Pasos de estatus", "info": "Separados por coma. Opcional." },
+    { "type": "range", "id": "steps_done", "label": "Pasos completados", "min": 0, "max": 6, "step": 1, "default": 0 },
+    { "type": "url", "id": "action_url", "label": "Enviar a (opcional)", "info": "Vacío = llega al correo de la tienda." },
+    { "type": "text", "id": "anchor", "label": "Ancla (id)" }
+  ],
+  "blocks": [
+    { "type": "field", "name": "Campo", "settings": [
+      { "type": "text", "id": "label", "label": "Etiqueta", "default": "Nombre" },
+      { "type": "select", "id": "type", "label": "Tipo", "default": "text", "options": [
+        { "value": "text", "label": "Texto" }, { "value": "email", "label": "Correo" }, { "value": "tel", "label": "Teléfono" },
+        { "value": "number", "label": "Número" }, { "value": "select", "label": "Lista" }, { "value": "textarea", "label": "Párrafo" },
+        { "value": "checkbox", "label": "Casilla" }, { "value": "heading", "label": "Subtítulo de paso" }
+      ] },
+      { "type": "text", "id": "placeholder", "label": "Ejemplo" },
+      { "type": "text", "id": "options", "label": "Opciones (lista)", "info": "Separadas por coma." },
+      { "type": "checkbox", "id": "full", "label": "Ancho completo", "default": false },
+      { "type": "checkbox", "id": "required", "label": "Obligatorio", "default": false },
+      { "type": "text", "id": "param", "label": "Nombre del parámetro (sólo con 'Enviar a')" }
+    ] }
+  ],
+  "max_blocks": 16,
+  "presets": [{ "name": "NN · Formulario" }]
+}
+{% endschema %}

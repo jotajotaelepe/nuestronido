@@ -1,0 +1,39 @@
+{%- doc -%}
+  Simple fit diagrams drawn in HTML/CSS (Figma PDP "Confirma que cabe" + PLP "Guía rápida").
+
+  @param {string} variant - 'top' (table + 4 chairs), 'clearance' (free space around the table), 'sizes' (size comparison)
+  @param {string} [label] - Table measure, e.g. "120 × 80"
+  @param {string} [clearance] - Free space label, e.g. "75 cm"
+  @param {string} [area] - Total area label, e.g. "Área libre total: 2.7 × 2.3 m"
+  @param {string} [sizes] - Comma list for the comparison, e.g. "100,120,160,190"
+  @param {string} [current] - The size to highlight, e.g. "120"
+{%- enddoc -%}
+<div class="nn-diagram nn-diagram--{{ variant }}" aria-hidden="true">
+  {%- case variant -%}
+    {%- when 'top' -%}
+      <div class="nn-diagram__set">
+        <span class="nn-diagram__chair"></span><span class="nn-diagram__chair"></span>
+        <span class="nn-diagram__table">{{ label }}</span>
+        <span class="nn-diagram__chair"></span><span class="nn-diagram__chair"></span>
+      </div>
+    {%- when 'clearance' -%}
+      <div class="nn-diagram__zone">
+        <span class="nn-diagram__zone-label">{{ clearance }}</span>
+        <span class="nn-diagram__set nn-diagram__set--free">
+          <span class="nn-diagram__chair"></span><span class="nn-diagram__chair"></span>
+          <span class="nn-diagram__table">{{ label }}</span>
+          <span class="nn-diagram__chair"></span><span class="nn-diagram__chair"></span>
+        </span>
+        {%- if area != blank -%}<span class="nn-diagram__area">{{ area }}</span>{%- endif -%}
+      </div>
+    {%- when 'sizes' -%}
+      {%- assign nn_sizes = sizes | default: '100,120,160,190' | split: ',' -%}
+      <ul class="nn-diagram__bars" role="list">
+        {%- for sz in nn_sizes -%}
+          {%- assign szs = sz | strip -%}
+          {%- assign nn_w = szs | times: 100 | divided_by: 190 -%}
+          <li class="{% if szs == current %}is-current{% endif %}"><span style="width: {{ nn_w }}%"></span><em>{{ szs }} cm</em></li>
+        {%- endfor -%}
+      </ul>
+  {%- endcase -%}
+</div>

@@ -1,0 +1,44 @@
+{%- comment -%} Team cards (Figma About "Quién está detrás"): portrait, area, name · role. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="nn-team nn-section-spacing" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-wrap">
+    <header class="nn-section-head">
+      <h2 class="nn-section-head__title">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<p class="nn-section-head__text">{{ s.text }}</p>{%- endif -%}
+    </header>
+    <ul class="nn-team__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="nn-team__card" {{ block.shopify_attributes }}>
+          <div class="nn-team__media">
+            {%- render 'nn-image', image: b.image, fallback: b.fallback_asset, alt: b.name, sizes: '(min-width: 990px) 25vw, 50vw' -%}
+          </div>
+          <h3 class="nn-team__area">{{ b.area }}</h3>
+          {%- if b.name != blank -%}<p class="nn-team__name">{{ b.name }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN · Equipo",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#FAF8E1" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Quién está detrás" },
+    { "type": "text", "id": "text", "label": "Subtítulo" }
+  ],
+  "blocks": [
+    { "type": "person", "name": "Persona", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Retrato" },
+      { "type": "text", "id": "fallback_asset", "label": "Imagen provisional (archivo en assets)" },
+      { "type": "text", "id": "area", "label": "Área", "default": "Diseño de producto" },
+      { "type": "text", "id": "name", "label": "Nombre · Rol", "default": "Nombre · Rol" }
+    ] }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "NN · Equipo" }]
+}
+{% endschema %}

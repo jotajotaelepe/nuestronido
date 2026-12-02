@@ -1,0 +1,27 @@
+{%- comment -%} Closing call to action (Figma Mayoreo): taupe band, centered title, two pill buttons. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="nn-cta nn-section-spacing" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-wrap nn-cta__inner">
+    <h2 class="nn-cta__title">{{ s.heading }}</h2>
+    <div class="nn-actions nn-actions--center">
+      {%- if s.button_label != blank -%}<a class="nn-button nn-button--soft" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a>{%- endif -%}
+      {%- if s.button2_label != blank -%}<a class="nn-button nn-button--ghost" href="{{ s.button2_link | default: '#' }}">{{ s.button2_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN · Llamado final",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#938067" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "¿Ya sabes qué necesitas? Cotiza hoy y te confirmamos mañana." },
+    { "type": "text", "id": "button_label", "label": "Botón principal" },
+    { "type": "url", "id": "button_link", "label": "Enlace principal" },
+    { "type": "text", "id": "button2_label", "label": "Botón secundario" },
+    { "type": "url", "id": "button2_link", "label": "Enlace secundario" }
+  ],
+  "presets": [{ "name": "NN · Llamado final" }]
+}
+{% endschema %}

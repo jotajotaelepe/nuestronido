@@ -1,0 +1,66 @@
+{%- comment -%}
+  "Confirma que cabe antes de comprarla" (Figma PDP): mantequilla band with three diagram cards.
+  Shows only for products tagged with one of "Mostrar en etiquetas" (tables and dining sets by default).
+  Table measure comes from the product metafield nido.medidas (e.g. "120 × 80"), else the section setting.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign nn_show = true
+  if s.only_tags != blank and product
+    assign nn_show = false
+    assign nn_tags = s.only_tags | split: ','
+    for t in nn_tags
+      assign tt = t | strip
+      if product.tags contains tt
+        assign nn_show = true
+      endif
+    endfor
+  endif
+  assign nn_label = product.metafields.nido.medidas.value | default: s.table_label
+  assign nn_current = nn_label | split: '×' | first | strip
+-%}
+{%- if nn_show -%}
+<section id="medidas" class="nn-fit nn-section-spacing" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-wrap">
+    <header class="nn-section-head nn-section-head--center">
+      <h2 class="nn-section-head__title">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<p class="nn-section-head__text">{{ s.text }}</p>{%- endif -%}
+    </header>
+    <ul class="nn-fit__grid" role="list">
+      <li class="nn-fit__card">
+        <div class="nn-fit__art">{%- render 'nn-diagram', variant: 'top', label: nn_label -%}</div>
+        <p>{{ s.caption_1 }}</p>
+      </li>
+      <li class="nn-fit__card">
+        <div class="nn-fit__art">{%- render 'nn-diagram', variant: 'clearance', label: nn_label, clearance: s.clearance, area: s.area -%}</div>
+        <p>{{ s.caption_2 }}</p>
+      </li>
+      <li class="nn-fit__card">
+        <div class="nn-fit__art">{%- render 'nn-diagram', variant: 'sizes', sizes: s.sizes, current: nn_current -%}</div>
+        <p>{{ s.caption_3 }}</p>
+      </li>
+    </ul>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "NN · Confirma que cabe",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#F3EFA8" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Confirma que cabe antes de comprarla" },
+    { "type": "text", "id": "text", "label": "Subtítulo", "default": "El esquema muestra la mesa y el espacio libre que necesitas alrededor para que las sillas salgan sin chocar." },
+    { "type": "text", "id": "table_label", "label": "Medida (si el producto no la tiene)", "default": "120 × 80" },
+    { "type": "text", "id": "clearance", "label": "Espacio libre", "default": "75 cm" },
+    { "type": "text", "id": "area", "label": "Área total", "default": "Área libre total: 2.7 × 2.3 m" },
+    { "type": "text", "id": "sizes", "label": "Tamaños a comparar (cm)", "default": "100,120,160,190" },
+    { "type": "text", "id": "caption_1", "label": "Pie 1", "default": "Vista superior con 4 sillas" },
+    { "type": "text", "id": "caption_2", "label": "Pie 2", "default": "Espacio libre mínimo: 75 cm por lado" },
+    { "type": "text", "id": "caption_3", "label": "Pie 3", "default": "Comparativa de tamaños 100 · 120 · 160 · 190" },
+    { "type": "text", "id": "only_tags", "label": "Mostrar en etiquetas", "default": "mesas-de-comedor, paquete-comedor" }
+  ],
+  "presets": [{ "name": "NN · Confirma que cabe" }]
+}
+{% endschema %}

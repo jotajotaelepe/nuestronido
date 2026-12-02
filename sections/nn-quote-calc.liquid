@@ -1,0 +1,111 @@
+{%- comment -%}
+  "Calcula tu costo de arranque" (Figma Mayoreo): live quote card. Each product line has a quantity stepper;
+  the volume discount comes from the tier list ("10:12, 25:19…" = from 10 pcs −12%), applied per model like the table.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="nn-calc nn-section-spacing" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-wrap nn-form__grid">
+    <div class="nn-form__intro">
+      {%- if s.eyebrow != blank -%}<p class="nn-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="nn-section-head__title">{{ s.heading }}</h2>
+      <div class="nn-form__text">{{ s.text }}</div>
+    </div>
+    <nn-quote-calc class="nn-form__card nn-calc__card" data-tiers="{{ s.tiers | escape }}">
+      <h3 class="nn-form__card-title">{{ s.card_title }}</h3>
+      <ul class="nn-calc__lines" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          {%- if p != blank -%}
+            <li class="nn-calc__line" data-price="{{ p.price }}" data-title="{{ p.title | escape }}" {{ block.shopify_attributes }}>
+              <div class="nn-calc__thumb">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</div>
+              <div class="nn-calc__name"><a href="{{ p.url }}">{{ p.title }}</a><small>{{ p.price | money_without_trailing_zeros }} c/u</small></div>
+              <div class="nn-calc__qty">
+                <button type="button" data-step="-1" aria-label="Menos {{ p.title | escape }}">−</button>
+                <input type="number" min="0" value="{{ block.settings.qty }}" aria-label="Cantidad de {{ p.title | escape }}">
+                <button type="button" data-step="1" aria-label="Más {{ p.title | escape }}">+</button>
+              </div>
+              <output class="nn-calc__total"></output>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- if s.add_label != blank -%}<a class="nn-card__link nn-calc__add" href="{{ s.add_link | default: '#' }}">{{ s.add_label }}</a>{%- endif -%}
+      <dl class="nn-calc__summary">
+        <div><dt>Subtotal a precio de lista</dt><dd data-out="list"></dd></div>
+        <div class="nn-calc__discount"><dt>Descuento por volumen <span data-out="tier"></span></dt><dd data-out="discount"></dd></div>
+        <div><dt>Envío e instalación</dt><dd>Incluido</dd></div>
+        <div class="nn-calc__grand"><dt>Costo de arranque</dt><dd><span data-out="total"></span> + IVA</dd></div>
+      </dl>
+      {%- if s.note != blank -%}<p class="nn-form__legal">{{ s.note }}</p>{%- endif -%}
+      <div class="nn-actions nn-calc__actions">
+        <a class="nn-button nn-button--primary" href="{{ s.button_link | default: '#' }}" data-send>{{ s.button_label }}</a>
+        <button type="button" class="nn-button nn-button--outline" data-share>{{ s.share_label }}</button>
+      </div>
+    </nn-quote-calc>
+  </div>
+</section>
+
+<script>
+  if (!customElements.get('nn-quote-calc')) {
+    customElements.define('nn-quote-calc', class extends HTMLElement {
+      connectedCallback() {
+        this.tiers = (this.dataset.tiers || '').split(',').map((t) => t.split(':').map(Number)).filter((t) => t.length === 2).sort((a, b) => a[0] - b[0]);
+        this.fmt = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
+        this.addEventListener('click', (e) => {
+          const step = e.target.closest('[data-step]');
+          if (step) { const input = step.parentElement.querySelector('input'); input.value = Math.max(0, (+input.value || 0) + +step.dataset.step); this.update(); }
+          if (e.target.closest('[data-share]')) this.share();
+        });
+        this.addEventListener('input', () => this.update());
+        this.update();
+      }
+      pct(q) { let p = 0; for (const [min, off] of this.tiers) if (q >= min) p = off; return p; }
+      update() {
+        let list = 0, disc = 0, top = 0;
+        this.lines = [...this.querySelectorAll('.nn-calc__line')].map((li) => {
+          const q = Math.max(0, +li.querySelector('input').value || 0), unit = +li.dataset.price / 100, p = this.pct(q);
+          const sub = unit * q; list += sub; disc += sub * p / 100; top = Math.max(top, p);
+          li.querySelector('output').textContent = this.fmt.format(sub * (1 - p / 100));
+          return { t: li.dataset.title, q, p };
+        });
+        this.querySelector('[data-out=list]').textContent = this.fmt.format(list);
+        this.querySelector('[data-out=discount]').textContent = '−' + this.fmt.format(disc);
+        this.querySelector('[data-out=tier]').textContent = top ? '(hasta −' + top + '%)' : '';
+        this.querySelector('[data-out=total]').textContent = this.fmt.format(list - disc);
+        this.summary = this.lines.filter((l) => l.q).map((l) => l.q + ' × ' + l.t).join(', ') + ' · Costo de arranque ' + this.fmt.format(list - disc) + ' + IVA';
+      }
+      async share() {
+        try { if (navigator.share) await navigator.share({ title: 'Mi cotización · Nuestro Nido', text: this.summary, url: location.href }); else await navigator.clipboard.writeText(this.summary + ' ' + location.href); } catch (e) {}
+      }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "NN · Cotizador",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#FAF8E1" },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Cotizador" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Calcula tu costo de arranque" },
+    { "type": "richtext", "id": "text", "label": "Texto" },
+    { "type": "text", "id": "card_title", "label": "Título de la tarjeta", "default": "Tu cotización" },
+    { "type": "text", "id": "tiers", "label": "Escala de descuento", "default": "10:12, 25:19, 50:26, 100:32", "info": "piezas:descuento%, separados por coma" },
+    { "type": "text", "id": "add_label", "label": "Agregar producto", "default": "+ Agregar otro producto" },
+    { "type": "url", "id": "add_link", "label": "Enlace para agregar" },
+    { "type": "text", "id": "note", "label": "Nota", "default": "Cotización válida 30 días. Precios por pieza, sin anticipo." },
+    { "type": "text", "id": "button_label", "label": "Botón", "default": "Enviar cotización" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón" },
+    { "type": "text", "id": "share_label", "label": "Botón compartir", "default": "Guardar y compartir" }
+  ],
+  "blocks": [
+    { "type": "line", "name": "Producto", "settings": [
+      { "type": "product", "id": "product", "label": "Producto" },
+      { "type": "number", "id": "qty", "label": "Cantidad inicial", "default": 10 }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "NN · Cotizador" }]
+}
+{% endschema %}

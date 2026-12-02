@@ -1,0 +1,20 @@
+{%- doc -%}
+  Image with a provisional fallback from assets/ (Figma demo shots), used by the nn-* page sections.
+
+  @param {object} [image] - Image picked in the editor.
+  @param {string} [fallback] - Asset file name used when no image is picked.
+  @param {string} [alt] - Alt text.
+  @param {string} [sizes] - sizes attribute.
+  @param {boolean} [eager] - Load eagerly (above the fold).
+{%- enddoc -%}
+{%- liquid
+  assign nn_loading = 'lazy'
+  if eager
+    assign nn_loading = 'eager'
+  endif
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 2400 | image_tag: loading: nn_loading, sizes: sizes, widths: '600, 900, 1200, 1800, 2400', alt: alt }}
+{%- elsif fallback != blank -%}
+  <img src="{{ fallback | asset_url }}" alt="{{ alt | escape }}" loading="{{ nn_loading }}">
+{%- endif -%}

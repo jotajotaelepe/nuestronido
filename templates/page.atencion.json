@@ -1,0 +1,385 @@
+{
+  "sections": {
+    "hero": {
+      "type": "nn-help-hero",
+      "settings": {
+        "background": "#FAF8E1",
+        "heading": "¿En qué te ayudamos?",
+        "text": "Busca tu duda o elige una categoría. Si no lo resolvemos aquí, te contestamos por WhatsApp en menos de una hora hábil."
+      },
+      "blocks": {
+        "c_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Rastrear pedido",
+            "link": "/pages/atencion#rastreo"
+          }
+        },
+        "c_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Generar factura",
+            "link": "/pages/atencion#facturacion"
+          }
+        },
+        "c_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Devoluciones",
+            "link": "/pages/atencion#faq"
+          }
+        },
+        "c_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Manual de armado",
+            "link": "/pages/atencion#temas"
+          }
+        },
+        "c_5": {
+          "type": "chip",
+          "settings": {
+            "label": "Refacciones",
+            "link": "/pages/atencion#faq"
+          }
+        }
+      },
+      "block_order": [
+        "c_1",
+        "c_2",
+        "c_3",
+        "c_4",
+        "c_5"
+      ]
+    },
+    "temas": {
+      "type": "nn-cards",
+      "settings": {
+        "anchor": "temas",
+        "heading": "Elige el tema",
+        "background": "#FFFFFF",
+        "style": "outline",
+        "columns": 4,
+        "image_ratio": "none",
+        "link_style": "text"
+      },
+      "blocks": {
+        "t_1": {
+          "type": "card",
+          "settings": {
+            "title": "Ayuda con tu compra",
+            "text": "<ul><li><a href=\"#rastreo\">Rastrea tu pedido</a></li><li><a href=\"#faq\">Cambios y devoluciones</a></li><li><a href=\"#faq\">Métodos de pago y MSI</a></li><li><a href=\"#faq\">Costos y tiempos de envío</a></li><li><a href=\"#contacto\">Cancelar un pedido</a></li></ul>",
+            "link_label": "Ver todo →",
+            "link": "/pages/atencion#faq"
+          }
+        },
+        "t_2": {
+          "type": "card",
+          "settings": {
+            "title": "Ayuda con tu producto",
+            "text": "<ul><li><a href=\"#contacto\">Manuales de armado</a></li><li><a href=\"#faq\">Refacciones y piezas</a></li><li><a href=\"#contacto\">Cuidado y limpieza</a></li><li><a href=\"#faq\">Reportar una pieza dañada</a></li><li><a href=\"#contacto\">Medidas y compatibilidad</a></li></ul>",
+            "link_label": "Ver todo →",
+            "link": "/pages/atencion#faq"
+          }
+        },
+        "t_3": {
+          "type": "card",
+          "settings": {
+            "title": "Facturación",
+            "text": "<ul><li><a href=\"#facturacion\">Generar factura</a></li><li><a href=\"#facturacion\">Facturar una compra anterior</a></li><li><a href=\"#contacto\">Corregir datos fiscales</a></li><li><a href=\"#contacto\">Facturación para empresas</a></li><li><a href=\"#facturacion\">Factura de marketplace</a></li></ul>",
+            "link_label": "Ver todo →",
+            "link": "/pages/atencion#facturacion"
+          }
+        },
+        "t_4": {
+          "type": "card",
+          "settings": {
+            "title": "Garantías",
+            "text": "<ul><li><a href=\"#faq\">Qué cubre la garantía</a></li><li><a href=\"#contacto\">Hacer válida tu garantía</a></li><li><a href=\"#contacto\">Tiempos de respuesta</a></li><li><a href=\"#contacto\">Casos no cubiertos</a></li></ul>",
+            "link_label": "Ver todo →",
+            "link": "/pages/atencion#faq"
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3",
+        "t_4"
+      ]
+    },
+    "rastreo": {
+      "type": "nn-form",
+      "settings": {
+        "anchor": "rastreo",
+        "background": "#F3EFA8",
+        "heading": "Rastrea tu pedido",
+        "text": "<p>Con tu número de pedido y el correo con el que compraste ves el estatus, la fecha estimada y el nombre de quien lo entrega.</p>",
+        "button_label": "Ver estatus de mi pedido",
+        "button_style": "dark",
+        "steps": "Confirmado, En preparación, En ruta, Entregado",
+        "steps_done": 2,
+        "action_url": "/account/login"
+      },
+      "blocks": {
+        "fld_1": {
+          "type": "field",
+          "settings": {
+            "label": "Número de pedido",
+            "type": "text",
+            "placeholder": "NN-000000",
+            "param": "pedido"
+          }
+        },
+        "fld_2": {
+          "type": "field",
+          "settings": {
+            "label": "Correo de la compra",
+            "type": "email",
+            "placeholder": "tu@correo.com",
+            "param": "email"
+          }
+        }
+      },
+      "block_order": [
+        "fld_1",
+        "fld_2"
+      ]
+    },
+    "facturacion": {
+      "type": "nn-form",
+      "settings": {
+        "anchor": "facturacion",
+        "background": "#FFFFFF",
+        "form_side": "left",
+        "eyebrow": "Facturación en línea",
+        "heading": "Tu factura en dos pasos",
+        "text": "<p>El formulario consulta la base de datos de compras: si el pedido existe, se llenan solos los conceptos y el monto. Tú sólo pones los datos fiscales.</p>",
+        "checks": "Aplica también a compras hechas en marketplace\nEl CFDI llega en PDF y XML al correo que indiques\nPuedes corregir datos fiscales dentro del mismo mes\nPara empresas y volumen: atención dedicada",
+        "note": "<p><a href=\"https://wa.me/525500000000\">¿Compraste hace más de un mes? Escríbenos por WhatsApp y lo resolvemos.</a></p>",
+        "card_title": "Genera tu factura",
+        "button_label": "Generar factura",
+        "legal": "Tienes hasta el último día del mes de la compra para facturar. Después necesitarás pedirlo por WhatsApp."
+      },
+      "blocks": {
+        "fld_1": {
+          "type": "field",
+          "settings": {
+            "label": "Paso 1 · Encontramos tu compra",
+            "type": "heading"
+          }
+        },
+        "fld_2": {
+          "type": "field",
+          "settings": {
+            "label": "Número de pedido o ticket",
+            "type": "text",
+            "placeholder": "NN-000000",
+            "required": true
+          }
+        },
+        "fld_3": {
+          "type": "field",
+          "settings": {
+            "label": "Correo o teléfono de la compra",
+            "type": "email",
+            "placeholder": "tu@correo.com"
+          }
+        },
+        "fld_4": {
+          "type": "field",
+          "settings": {
+            "label": "Paso 2 · Tus datos fiscales",
+            "type": "heading"
+          }
+        },
+        "fld_5": {
+          "type": "field",
+          "settings": {
+            "label": "RFC",
+            "type": "text",
+            "placeholder": "XAXX010101000"
+          }
+        },
+        "fld_6": {
+          "type": "field",
+          "settings": {
+            "label": "Razón social",
+            "type": "text",
+            "placeholder": "Nombre o empresa"
+          }
+        },
+        "fld_7": {
+          "type": "field",
+          "settings": {
+            "label": "Uso de CFDI",
+            "type": "select",
+            "options": "G03 · Gastos en general, G01 · Adquisición de mercancías, I02 · Mobiliario y equipo de oficina, S01 · Sin efectos fiscales"
+          }
+        },
+        "fld_8": {
+          "type": "field",
+          "settings": {
+            "label": "Régimen fiscal",
+            "type": "select",
+            "options": "Selecciona, 601 · General de Ley Personas Morales, 605 · Sueldos y salarios, 612 · Personas físicas con actividad empresarial, 626 · RESICO"
+          }
+        },
+        "fld_9": {
+          "type": "field",
+          "settings": {
+            "label": "Correo para recibir el CFDI",
+            "type": "email",
+            "placeholder": "facturacion@correo.com",
+            "full": true
+          }
+        }
+      },
+      "block_order": [
+        "fld_1",
+        "fld_2",
+        "fld_3",
+        "fld_4",
+        "fld_5",
+        "fld_6",
+        "fld_7",
+        "fld_8",
+        "fld_9"
+      ]
+    },
+    "faq": {
+      "type": "nn-faq",
+      "settings": {
+        "anchor": "faq",
+        "background": "#FAF8E1",
+        "heading": "Preguntas frecuentes",
+        "link_label": "Ver todas las preguntas +",
+        "link": "/pages/atencion#faq"
+      },
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuánto tarda la entrega y cuánto cuesta el envío?",
+            "answer": "<p>Entregamos en 72 horas hábiles en CDMX y Zona Metropolitana, y de 5 a 7 días en el resto del país. El envío es gratis a partir de $2,999; abajo de ese monto es de $299. Al poner tu código postal en la ficha del producto ves la fecha exacta antes de comprar.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo devolver un mueble ya armado?",
+            "answer": "<p>Sí. Tienes 30 días para devolver: si no cupo o no era lo que esperabas, se recoge sin costo.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué pasa si llega una pieza dañada o faltante?",
+            "answer": "<p>Mándanos una foto por WhatsApp con tu número de pedido y te enviamos la pieza; está cubierta por la garantía de 12 meses.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo pido una refacción?",
+            "answer": "<p>Las refacciones están a la venta por años, no sólo en garantía. Escríbenos por WhatsApp con el modelo y la pieza que necesitas.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué tarjetas aplican para meses sin intereses?",
+            "answer": "<p>Puedes pagar hasta en 18 meses sin intereses con tarjetas de crédito participantes; las opciones aparecen calculadas en cada ficha.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "¿Suben el mueble a mi piso si no hay elevador?",
+            "answer": "<p>Escríbenos por WhatsApp antes de comprar con tu dirección y piso, y te confirmamos cómo se hace la entrega.</p>"
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo cambiar la dirección después de comprar?",
+            "answer": "<p>Sí, mientras el pedido no haya salido a ruta. Escríbenos por WhatsApp con tu número de pedido.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7"
+      ]
+    },
+    "contacto": {
+      "type": "nn-cards",
+      "settings": {
+        "anchor": "contacto",
+        "heading": "¿No encontraste lo que buscabas?",
+        "text": "Contesta una persona, no un bot. Lunes a viernes de 9:00 a 18:00 y sábados de 10:00 a 14:00.",
+        "background": "#FFFFFF",
+        "style": "soft",
+        "columns": 4,
+        "image_ratio": "none",
+        "link_style": "card"
+      },
+      "blocks": {
+        "k_1": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "WhatsApp",
+            "title": "55 0000 0000",
+            "text": "<p>Respuesta en menos de 1 hora hábil</p>",
+            "link": "https://wa.me/525500000000",
+            "highlight": true
+          }
+        },
+        "k_2": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "Teléfono",
+            "title": "55 0000 0000",
+            "text": "<p>Lun–Vie 9:00–18:00</p>"
+          }
+        },
+        "k_3": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "Correo",
+            "title": "hola@nuestronido.mx",
+            "text": "<p>Respuesta en 24 hrs</p>"
+          }
+        },
+        "k_4": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "Formulario",
+            "title": "Escríbenos aquí",
+            "text": "<p>Adjunta fotos si reportas un daño</p>",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "k_1",
+        "k_2",
+        "k_3",
+        "k_4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "temas",
+    "rastreo",
+    "facturacion",
+    "faq",
+    "contacto"
+  ]
+}

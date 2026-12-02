@@ -82,7 +82,8 @@
           "settings": {
             "label": "Comedor y Cocina",
             "collection": "comedor",
-            "fallback_asset": "nn-demo-desayunador.jpg"
+            "fallback_asset": "nn-demo-desayunador.jpg",
+            "image": "shopify://shop_images/d1ac95e207b3755cb74046126417ab1e.jpg"
           }
         },
         "tile_2": {
@@ -90,7 +91,8 @@
           "settings": {
             "label": "Salas y Recámaras",
             "collection": "sala",
-            "fallback_asset": "nn-demo-sofa-alba.jpg"
+            "fallback_asset": "nn-demo-sofa-alba.jpg",
+            "image": "shopify://shop_images/5df81d9524a996e037869e4631cca763.png"
           }
         },
         "tile_3": {
@@ -98,7 +100,7 @@
           "settings": {
             "label": "Oficina y Almacén",
             "collection": "oficina",
-            "image": "shopify://shop_images/nn-demo-mesa-luna.jpg"
+            "image": "shopify://shop_images/4804b0bfabca24733aad903bb1017371.png"
           }
         },
         "tile_4": {
@@ -106,7 +108,8 @@
           "settings": {
             "label": "Espacios Comerciales",
             "link": "shopify://pages/mayoreo",
-            "fallback_asset": "nn-demo-set-blanco.jpg"
+            "fallback_asset": "nn-demo-set-blanco.jpg",
+            "image": "shopify://shop_images/445e1b41bf04d32a6b16851d9abc0298.jpg"
           }
         },
         "tile_5": {
@@ -114,7 +117,8 @@
           "settings": {
             "label": "Todos los espacios",
             "link": "shopify://collections/all",
-            "fallback_asset": "nn-demo-set-nido.jpg"
+            "fallback_asset": "nn-demo-set-nido.jpg",
+            "image": "shopify://shop_images/31a12bc4f73d4f8d712bb515f17864ea.jpg"
           }
         }
       },
@@ -140,7 +144,8 @@
           "settings": {
             "label": "Mesas",
             "collection": "mesas",
-            "fallback_asset": "nn-demo-mesa-nido.jpg"
+            "fallback_asset": "nn-demo-mesa-nido.jpg",
+            "image": "shopify://shop_images/661affccf362d3489b1fd7abe271c894.png"
           }
         },
         "tile_2": {
@@ -148,7 +153,7 @@
           "settings": {
             "label": "Sillas",
             "collection": "sillas",
-            "image": "shopify://shop_images/nn-demo-hero-comedor.jpg"
+            "image": "shopify://shop_images/a1696b296656ea5969eb0eb1a9189ca7.jpg"
           }
         },
         "tile_3": {
@@ -156,7 +161,7 @@
           "settings": {
             "label": "Sillones",
             "collection": "sillones-y-sofas",
-            "image": "shopify://shop_images/nn-demo-banner-sofa.jpg"
+            "image": "shopify://shop_images/6fceb89b7df8703d077e8c129304b4b5.jpg"
           }
         },
         "tile_4": {
@@ -164,7 +169,8 @@
           "settings": {
             "label": "Sets",
             "collection": "paquetes",
-            "fallback_asset": "nn-demo-set-blanco.jpg"
+            "fallback_asset": "nn-demo-set-blanco.jpg",
+            "image": "shopify://shop_images/399a0ff70adf3362ef5af72713b25d30.jpg"
           }
         },
         "tile_5": {

@@ -1,0 +1,41 @@
+{%- comment -%}
+  Split hero (Figma AirBNB + Mayoreo): crema text column with eyebrow, H1, text, two buttons and a meta line;
+  photo bleeding to the right edge.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="nn-split-hero" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-split-hero__text">
+    {%- if s.eyebrow != blank -%}<p class="nn-eyebrow nn-eyebrow--caps">{{ s.eyebrow }}</p>{%- endif -%}
+    <h1 class="nn-split-hero__title">{{ s.heading }}</h1>
+    {%- if s.text != blank -%}<div class="nn-split-hero__body">{{ s.text }}</div>{%- endif -%}
+    <div class="nn-actions">
+      {%- if s.button_label != blank -%}<a class="nn-button nn-button--primary" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a>{%- endif -%}
+      {%- if s.button2_label != blank -%}<a class="nn-button nn-button--outline" href="{{ s.button2_link | default: '#' }}">{{ s.button2_label }}</a>{%- endif -%}
+    </div>
+    {%- if s.meta != blank -%}<p class="nn-split-hero__meta">{{ s.meta }}</p>{%- endif -%}
+  </div>
+  <div class="nn-split-hero__media">
+    {%- render 'nn-image', image: s.image, fallback: s.fallback_asset, alt: s.heading, sizes: '(min-width: 990px) 50vw, 100vw', eager: true -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN · Portada dividida",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#FAF8E1" },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Es inventario, no decoración." },
+    { "type": "richtext", "id": "text", "label": "Texto" },
+    { "type": "text", "id": "button_label", "label": "Botón principal" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón principal" },
+    { "type": "text", "id": "button2_label", "label": "Botón secundario" },
+    { "type": "url", "id": "button2_link", "label": "Enlace del botón secundario" },
+    { "type": "text", "id": "meta", "label": "Nota debajo de los botones" },
+    { "type": "image_picker", "id": "image", "label": "Imagen" },
+    { "type": "text", "id": "fallback_asset", "label": "Imagen provisional (archivo en assets)" }
+  ],
+  "presets": [{ "name": "NN · Portada dividida" }]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+{%- doc -%}
+  Subcategory chips for a collection header (Figma PLP Comedor: Todo · Mesas · Sillas · Bancas · Sets de comedor).
+  The map lists, per parent collection, its chips as "Etiqueta=handle". On a child collection the parent's row shows,
+  with the current chip active.
+
+  @param {string} map - Lines like "comedor: Mesas=mesas-de-comedor, Sillas=sillas-de-comedor"
+{%- enddoc -%}
+{%- liquid
+  assign nn_lines = map | newline_to_br | split: '<br />'
+  assign nn_row = ''
+  assign nn_parent = ''
+  for line in nn_lines
+    assign parent = line | split: ':' | first | strip
+    assign rest = line | remove_first: parent | remove_first: ':' | strip
+    if parent == blank
+      continue
+    endif
+    assign probe = ',' | append: rest | replace: ' ', '' | append: ','
+    assign needle = '=' | append: collection.handle | append: ','
+    if parent == collection.handle or probe contains needle
+      assign nn_row = rest
+      assign nn_parent = parent
+      break
+    endif
+  endfor
+-%}
+{%- if nn_row != blank -%}
+  <nav class="nn-chips" aria-label="Subcategorías">
+    <a class="nn-chip{% if collection.handle == nn_parent %} is-active{% endif %}" href="{{ routes.collections_url }}/{{ nn_parent }}">Todo</a>
+    {%- assign nn_items = nn_row | split: ',' -%}
+    {%- for it in nn_items -%}
+      {%- assign label = it | split: '=' | first | strip -%}
+      {%- assign handle = it | split: '=' | last | strip -%}
+      <a class="nn-chip{% if collection.handle == handle %} is-active{% endif %}" href="{{ routes.collections_url }}/{{ handle }}">{{ label }}</a>
+    {%- endfor -%}
+  </nav>
+{%- endif -%}

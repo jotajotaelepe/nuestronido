@@ -1,0 +1,49 @@
+{%- comment -%} Volume pricing (Figma Mayoreo "El precio baja solo…"): text + button left, table card right, one row highlighted. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="nn-tiers nn-section-spacing" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-wrap nn-tiers__grid">
+    <div class="nn-tiers__intro">
+      <h2 class="nn-section-head__title">{{ s.heading }}</h2>
+      <div class="nn-form__text">{{ s.text }}</div>
+      {%- if s.button_label != blank -%}<a class="nn-button nn-button--dark" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a>{%- endif -%}
+    </div>
+    <div class="nn-tiers__card">
+      <table class="nn-tiers__table">
+        <thead><tr>{%- assign nn_head = s.columns | split: '|' -%}{%- for h in nn_head -%}<th scope="col">{{ h | strip }}</th>{%- endfor -%}</tr></thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            {%- assign nn_cells = block.settings.cells | split: '|' -%}
+            <tr class="{% if block.settings.highlight %}is-highlight{% endif %}" {{ block.shopify_attributes }}>
+              {%- for c in nn_cells -%}<td>{{ c | strip }}</td>{%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      {%- if s.footnote != blank -%}<p class="nn-tiers__foot">{{ s.footnote }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN · Precios por volumen",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#F3EFA8" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "El precio baja solo, según lo que pidas" },
+    { "type": "richtext", "id": "text", "label": "Texto" },
+    { "type": "text", "id": "button_label", "label": "Botón" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón" },
+    { "type": "text", "id": "columns", "label": "Encabezados", "default": "Volumen | Descuento | Precio unitario | Ejemplo", "info": "Separados por |" },
+    { "type": "text", "id": "footnote", "label": "Nota" }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Fila", "settings": [
+      { "type": "text", "id": "cells", "label": "Celdas", "info": "Separadas por |" },
+      { "type": "checkbox", "id": "highlight", "label": "Resaltar", "default": false }
+    ] }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "NN · Precios por volumen" }]
+}
+{% endschema %}

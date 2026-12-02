@@ -1,0 +1,679 @@
+{
+  "sections": {
+    "hero": {
+      "type": "nn-split-hero",
+      "settings": {
+        "background": "#FAF8E1",
+        "eyebrow": "Mayoreo · Restaurantes, hoteles, cafeterías y oficinas",
+        "heading": "Tu proyecto hecho realidad.",
+        "text": "<p>Precio escalonado desde 10 piezas, crédito a 30 días y entrega por fases para que abras cuando tengas que abrir. Mobiliario probado para uso comercial, con reposición garantizada por años.</p>",
+        "button_label": "Solicitar cuenta mayorista",
+        "button_link": "/pages/mayoreo#cuenta",
+        "button2_label": "Ver catálogo y precios",
+        "button2_link": "/pages/mayoreo#catalogo",
+        "meta": "Cotización en 24 hrs hábiles · Factura y datos fiscales · Ejecutivo asignado",
+        "image": "shopify://shop_images/343dd983a435d530e227929268fbf263.jpg"
+      }
+    },
+    "cifras": {
+      "type": "nn-stats",
+      "settings": {
+        "background": "#938067"
+      },
+      "blocks": {
+        "s_1": {
+          "type": "stat",
+          "settings": {
+            "value": "Desde 10 piezas",
+            "label": "el mínimo para precio de mayoreo"
+          }
+        },
+        "s_2": {
+          "type": "stat",
+          "settings": {
+            "value": "Hasta −32%",
+            "label": "según el volumen del pedido"
+          }
+        },
+        "s_3": {
+          "type": "stat",
+          "settings": {
+            "value": "30 días",
+            "label": "de plazo con línea de crédito aprobada"
+          }
+        },
+        "s_4": {
+          "type": "stat",
+          "settings": {
+            "value": "Entrega por fases",
+            "label": "abres sin esperar el pedido completo"
+          }
+        }
+      },
+      "block_order": [
+        "s_1",
+        "s_2",
+        "s_3",
+        "s_4"
+      ]
+    },
+    "giros": {
+      "type": "nn-cards",
+      "settings": {
+        "heading": "Empieza por tu giro",
+        "text": "Cada giro tiene su propia lista: lo que aguanta un restaurante no es lo que necesita una oficina. Entra al tuyo y ve el costo de arranque estimado.",
+        "background": "#FFFFFF",
+        "style": "plain",
+        "columns": 6,
+        "image_ratio": "portrait",
+        "link_style": "text"
+      },
+      "blocks": {
+        "g_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/d1ac95e207b3755cb74046126417ab1e.jpg",
+            "title": "Restaurantes",
+            "text": "<p>Mesas, sillas, barra y estaciones</p>",
+            "link_label": "Ver lista →",
+            "link": "/pages/mayoreo#catalogo"
+          }
+        },
+        "g_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/445e1b41bf04d32a6b16851d9abc0298.jpg",
+            "title": "Cafeterías y bares",
+            "text": "<p>Bancos altos, mesas chicas, lounge</p>",
+            "link_label": "Ver lista →",
+            "link": "/pages/mayoreo#catalogo"
+          }
+        },
+        "g_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/5df81d9524a996e037869e4631cca763.png",
+            "title": "Hoteles y hospedaje",
+            "text": "<p>Recámara, lobby y áreas comunes</p>",
+            "link_label": "Ver lista →",
+            "link": "/pages/mayoreo#catalogo"
+          }
+        },
+        "g_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/4804b0bfabca24733aad903bb1017371.png",
+            "title": "Oficinas y coworking",
+            "text": "<p>Escritorios, sillas de trabajo, juntas</p>",
+            "link_label": "Ver lista →",
+            "link": "/pages/mayoreo#catalogo"
+          }
+        },
+        "g_5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/31a12bc4f73d4f8d712bb515f17864ea.jpg",
+            "title": "Salones y eventos",
+            "text": "<p>Mesas plegables, sillas apilables</p>",
+            "link_label": "Ver lista →",
+            "link": "/pages/mayoreo#catalogo"
+          }
+        },
+        "g_6": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/661affccf362d3489b1fd7abe271c894.png",
+            "title": "Otros giros",
+            "text": "<p>Consultorios, escuelas, retail</p>",
+            "link_label": "Ver lista →",
+            "link": "/pages/mayoreo#cuenta"
+          }
+        }
+      },
+      "block_order": [
+        "g_1",
+        "g_2",
+        "g_3",
+        "g_4",
+        "g_5",
+        "g_6"
+      ]
+    },
+    "escala": {
+      "type": "nn-tier-table",
+      "settings": {
+        "background": "#F3EFA8",
+        "heading": "El precio baja solo, según lo que pidas",
+        "text": "<p>No hay que negociar ni esperar respuesta: la escala está publicada. Cuentas pequeñas y grandes pagan lo mismo por el mismo volumen.</p><p>Los volúmenes se acumulan por modelo, no por pedido: si pides 15 sillas hoy y 15 el mes que entra, la segunda compra ya entra a −19%.</p>",
+        "button_label": "Ver lista de precios completa",
+        "button_link": "/pages/mayoreo#catalogo",
+        "columns": "Volumen | Descuento | Precio unitario | Ejemplo Silla Nido",
+        "footnote": "Precios más IVA. La escala aplica por modelo. Pedidos de más de 200 piezas se cotizan aparte."
+      },
+      "blocks": {
+        "r_1": {
+          "type": "row",
+          "settings": {
+            "cells": "1 – 9 piezas | Precio de lista | $599 | —"
+          }
+        },
+        "r_2": {
+          "type": "row",
+          "settings": {
+            "cells": "10 – 24 piezas | −12% | $527 | 10 sillas = $5,270"
+          }
+        },
+        "r_3": {
+          "type": "row",
+          "settings": {
+            "cells": "25 – 49 piezas | −19% | $485 | 25 sillas = $12,125",
+            "highlight": true
+          }
+        },
+        "r_4": {
+          "type": "row",
+          "settings": {
+            "cells": "50 – 99 piezas | −26% | $443 | 50 sillas = $22,150"
+          }
+        },
+        "r_5": {
+          "type": "row",
+          "settings": {
+            "cells": "100+ piezas | −32% | $407 | 100 sillas = $40,700"
+          }
+        }
+      },
+      "block_order": [
+        "r_1",
+        "r_2",
+        "r_3",
+        "r_4",
+        "r_5"
+      ]
+    },
+    "catalogo": {
+      "type": "nn-products",
+      "settings": {
+        "anchor": "catalogo",
+        "layout": "grid",
+        "background": "#FFFFFF",
+        "heading": "Catálogo de uso comercial",
+        "text": "Selección probada para rotación alta: herrajes reforzados, cubiertas lavables y modelos que mantenemos en línea por años para que puedas reponer piezas sueltas.",
+        "chips": "Todo=#catalogo\nMesas=/collections/mesas\nSillas y bancos=/collections/sillas\nSofás y lounge=/collections/sillones-y-sofas\nCamas=/collections/habitacion\nAlmacenamiento=/collections/organizacion\nAccesorios=/collections/accesorios",
+        "button_label": "Descargar catálogo (PDF)",
+        "button_link": "/pages/mayoreo#cuenta",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "pr_1": {
+          "type": "product",
+          "settings": {
+            "product": "silla-tolva"
+          }
+        },
+        "pr_2": {
+          "type": "product",
+          "settings": {
+            "product": "mesa-alta-barra-120"
+          }
+        },
+        "pr_3": {
+          "type": "product",
+          "settings": {
+            "product": "banco-alto-nido-75"
+          }
+        },
+        "pr_4": {
+          "type": "product",
+          "settings": {
+            "product": "mesa-roble-160"
+          }
+        },
+        "pr_5": {
+          "type": "product",
+          "settings": {
+            "product": "silla-de-trabajo-nido"
+          }
+        },
+        "pr_6": {
+          "type": "product",
+          "settings": {
+            "product": "escritorio-nido-120"
+          }
+        },
+        "pr_7": {
+          "type": "product",
+          "settings": {
+            "product": "sofa-lounge-2-plazas"
+          }
+        },
+        "pr_8": {
+          "type": "product",
+          "settings": {
+            "product": "base-cabecera-matrimonial"
+          }
+        }
+      },
+      "block_order": [
+        "pr_1",
+        "pr_2",
+        "pr_3",
+        "pr_4",
+        "pr_5",
+        "pr_6",
+        "pr_7",
+        "pr_8"
+      ]
+    },
+    "cotizador": {
+      "type": "nn-quote-calc",
+      "settings": {
+        "background": "#FAF8E1",
+        "eyebrow": "Cotizador",
+        "heading": "Calcula tu costo de arranque",
+        "text": "<p>Arma la lista, ajusta cantidades y ve el total con descuento aplicado antes de hablar con nadie. Puedes guardarla y mandarla a tu socio o a tu contador.</p><p>Al enviarla, un ejecutivo te confirma disponibilidad y fecha en 24 hrs hábiles.</p>",
+        "add_link": "/pages/mayoreo#catalogo",
+        "button_link": "/pages/mayoreo#cuenta"
+      },
+      "blocks": {
+        "l_1": {
+          "type": "line",
+          "settings": {
+            "product": "silla-tolva",
+            "qty": 40
+          }
+        },
+        "l_2": {
+          "type": "line",
+          "settings": {
+            "product": "mesa-alta-barra-120",
+            "qty": 10
+          }
+        },
+        "l_3": {
+          "type": "line",
+          "settings": {
+            "product": "banco-alto-nido-75",
+            "qty": 8
+          }
+        }
+      },
+      "block_order": [
+        "l_1",
+        "l_2",
+        "l_3"
+      ]
+    },
+    "proceso": {
+      "type": "nn-features",
+      "settings": {
+        "anchor": "proceso",
+        "layout": "steps",
+        "background": "#FFFFFF",
+        "heading": "Cómo se compra en mayoreo"
+      },
+      "blocks": {
+        "f_1": {
+          "type": "feature",
+          "settings": {
+            "title": "Abres tu cuenta",
+            "text": "<p>Datos fiscales y del negocio. La aprobación toma menos de 48 hrs.</p>"
+          }
+        },
+        "f_2": {
+          "type": "feature",
+          "settings": {
+            "title": "Pides muestras",
+            "text": "<p>Hasta 3 piezas a costo, acreditable si confirmas el pedido.</p>"
+          }
+        },
+        "f_3": {
+          "type": "feature",
+          "settings": {
+            "title": "Cotizamos en firme",
+            "text": "<p>Precio cerrado, disponibilidad real y calendario de entrega.</p>"
+          }
+        },
+        "f_4": {
+          "type": "feature",
+          "settings": {
+            "title": "Eliges cómo pagar",
+            "text": "<p>Contado con descuento extra, crédito a 30 días o MSI empresarial.</p>"
+          }
+        },
+        "f_5": {
+          "type": "feature",
+          "settings": {
+            "title": "Entregamos por fases",
+            "text": "<p>Lo urgente primero. Instalación incluida y cajas retiradas.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f_1",
+        "f_2",
+        "f_3",
+        "f_4",
+        "f_5"
+      ]
+    },
+    "porque": {
+      "type": "nn-list-media",
+      "settings": {
+        "background": "#F3EFA8",
+        "image_side": "right",
+        "heading": "Por qué conviene mayorear aquí",
+        "image_1": "shopify://shop_images/661affccf362d3489b1fd7abe271c894.png",
+        "caption_1": "Detalle: herrajes y cubierta reforzada",
+        "image_2": "shopify://shop_images/445e1b41bf04d32a6b16851d9abc0298.jpg",
+        "caption_2": "Local en operación · mobiliario en uso"
+      },
+      "blocks": {
+        "i_1": {
+          "type": "item",
+          "settings": {
+            "title": "El modelo sigue existiendo en dos años",
+            "text": "Mantenemos los modelos comerciales en línea. Si se te rompe una silla de las cuarenta, pides esa y llega igual — no tienes que cambiar el juego completo."
+          }
+        },
+        "i_2": {
+          "type": "item",
+          "settings": {
+            "title": "Probado para uso rudo",
+            "text": "Herrajes con ciclos de apertura probados, cubiertas resistentes a humedad y telas que aguantan limpieza diaria."
+          }
+        },
+        "i_3": {
+          "type": "item",
+          "settings": {
+            "title": "Reposición sin bloquear la operación",
+            "text": "Piezas sueltas y refacciones con envío exprés, para que no cierres una mesa por una pata."
+          }
+        },
+        "i_4": {
+          "type": "item",
+          "settings": {
+            "title": "Factura, crédito y deducción",
+            "text": "Facturamos el pedido completo con tus datos fiscales. Útil sobre todo al cierre del año, cuando hay que ejercer presupuesto."
+          }
+        },
+        "i_5": {
+          "type": "item",
+          "settings": {
+            "title": "Entrega por fases",
+            "text": "Si abres por etapas, entregamos por etapas. No pagas bodega ni esperas el pedido completo."
+          }
+        }
+      },
+      "block_order": [
+        "i_1",
+        "i_2",
+        "i_3",
+        "i_4",
+        "i_5"
+      ]
+    },
+    "casos": {
+      "type": "nn-cards",
+      "settings": {
+        "heading": "Negocios que ya abrieron con nosotros",
+        "text": "El costo de arranque real, con el pedido completo y el tiempo que tomó.",
+        "background": "#FFFFFF",
+        "style": "outline",
+        "columns": 3,
+        "image_ratio": "landscape",
+        "link_style": "text"
+      },
+      "blocks": {
+        "c_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/445e1b41bf04d32a6b16851d9abc0298.jpg",
+            "eyebrow": "Cafetería · Roma Norte",
+            "title": "12 mesas, 34 sillas, barra y repisas",
+            "price": "$62,400 + IVA",
+            "price_note": "· Entregado en 9 días",
+            "quote": "Abrimos dos semanas antes de lo que teníamos planeado."
+          }
+        },
+        "c_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/5df81d9524a996e037869e4631cca763.png",
+            "eyebrow": "Hotel boutique · Oaxaca",
+            "title": "14 recámaras completas y lobby",
+            "price": "$248,900 + IVA",
+            "price_note": "· Entrega en 3 fases",
+            "quote": "Repusimos dos burós al año siguiente y llegaron idénticos."
+          }
+        },
+        "c_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/4804b0bfabca24733aad903bb1017371.png",
+            "eyebrow": "Coworking · Guadalajara",
+            "title": "48 escritorios, 60 sillas, 4 salas",
+            "price": "$187,600 + IVA",
+            "price_note": "· Entregado en 15 días",
+            "quote": "La línea de crédito nos dejó abrir sin tocar el capital de operación."
+          }
+        }
+      },
+      "block_order": [
+        "c_1",
+        "c_2",
+        "c_3"
+      ]
+    },
+    "cuenta": {
+      "type": "nn-form",
+      "settings": {
+        "anchor": "cuenta",
+        "background": "#FAF8E1",
+        "heading": "Abre tu cuenta mayorista",
+        "text": "<p>Sin costo y sin compromiso de compra. Con la cuenta abierta ves los precios de mayoreo en todo el sitio, pides muestras y solicitas línea de crédito.</p>",
+        "checks": "Aprobación en menos de 48 hrs hábiles\nEjecutivo de cuenta asignado desde el primer pedido\nLínea de crédito sujeta a revisión, no obligatoria\nAplica también si aún no abres el local",
+        "note": "<p><a href=\"https://wa.me/525500000000\">¿Prefieres que te llamemos? WhatsApp 55 0000 0000</a></p>",
+        "card_title": "Datos del negocio",
+        "button_label": "Solicitar mi cuenta",
+        "legal": "Al enviar aceptas el aviso de privacidad. No compartimos tus datos con terceros."
+      },
+      "blocks": {
+        "fld_1": {
+          "type": "field",
+          "settings": {
+            "label": "Razón social o nombre comercial",
+            "type": "text",
+            "placeholder": "Mi Negocio S.A. de C.V.",
+            "required": true
+          }
+        },
+        "fld_2": {
+          "type": "field",
+          "settings": {
+            "label": "RFC",
+            "type": "text",
+            "placeholder": "XAXX010101000"
+          }
+        },
+        "fld_3": {
+          "type": "field",
+          "settings": {
+            "label": "Giro",
+            "type": "select",
+            "options": "Restaurante, Cafetería o bar, Hotel u hospedaje, Oficina o coworking, Salón o eventos, Otro"
+          }
+        },
+        "fld_4": {
+          "type": "field",
+          "settings": {
+            "label": "Ciudad",
+            "type": "text",
+            "placeholder": "CDMX"
+          }
+        },
+        "fld_5": {
+          "type": "field",
+          "settings": {
+            "label": "Nombre de contacto",
+            "type": "text",
+            "placeholder": "Tu nombre"
+          }
+        },
+        "fld_6": {
+          "type": "field",
+          "settings": {
+            "label": "WhatsApp",
+            "type": "tel",
+            "placeholder": "55 0000 0000"
+          }
+        },
+        "fld_7": {
+          "type": "field",
+          "settings": {
+            "label": "Correo",
+            "type": "email",
+            "placeholder": "compras@negocio.mx"
+          }
+        },
+        "fld_8": {
+          "type": "field",
+          "settings": {
+            "label": "¿Cuántas sucursales?",
+            "type": "select",
+            "options": "1, 2 a 5, 6 a 10, Más de 10"
+          }
+        },
+        "fld_9": {
+          "type": "field",
+          "settings": {
+            "label": "¿Qué necesitas equipar y para cuándo?",
+            "type": "text",
+            "placeholder": "Ej. 40 sillas y 12 mesas para abrir en noviembre",
+            "full": true
+          }
+        },
+        "fld_10": {
+          "type": "field",
+          "settings": {
+            "label": "Me interesa solicitar línea de crédito a 30 días",
+            "type": "checkbox"
+          }
+        }
+      },
+      "block_order": [
+        "fld_1",
+        "fld_2",
+        "fld_3",
+        "fld_4",
+        "fld_5",
+        "fld_6",
+        "fld_7",
+        "fld_8",
+        "fld_9",
+        "fld_10"
+      ]
+    },
+    "faq": {
+      "type": "nn-faq",
+      "settings": {
+        "background": "#FFFFFF",
+        "heading": "Preguntas frecuentes de mayoreo"
+      },
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuál es el pedido mínimo?",
+            "answer": "<p>Diez piezas del mismo modelo activan el primer nivel de precio. Abajo de eso puedes comprar normal en el sitio, con la cuenta mayorista abierta y sin perder la factura ni el historial para alcanzar el siguiente nivel más adelante.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo mezclar modelos para alcanzar el volumen?",
+            "answer": "<p>La escala aplica por modelo: los volúmenes se acumulan por modelo, no por pedido, así que tus compras siguientes del mismo modelo también cuentan.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo solicito línea de crédito y qué piden?",
+            "answer": "<p>Marca la casilla al abrir tu cuenta. La línea de crédito a 30 días está sujeta a revisión con tus datos fiscales y del negocio; tu ejecutivo te dice qué documentos hacen falta.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "¿Las muestras tienen costo?",
+            "answer": "<p>Puedes pedir hasta 3 piezas a costo, y ese monto se acredita si confirmas el pedido.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué pasa si un modelo se descontinúa?",
+            "answer": "<p>Mantenemos los modelos comerciales en línea por años y vendemos piezas sueltas y refacciones, para que repongas sin cambiar el juego completo.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "¿Entregan e instalan fuera de CDMX?",
+            "answer": "<p>Sí. Entregamos por fases, con instalación incluida y cajas retiradas; tu ejecutivo confirma el calendario para tu ciudad.</p>"
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo facturar a nombre de varias razones sociales?",
+            "answer": "<p>Sí. Facturamos con los datos fiscales que indiques en cada pedido; coméntalo con tu ejecutivo al abrir la cuenta.</p>"
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "¿Manejan personalización o marcado con mi logo?",
+            "answer": "<p>Escríbele a tu ejecutivo con lo que necesitas y lo revisamos según el modelo y el volumen.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8"
+      ]
+    },
+    "cierre": {
+      "type": "nn-cta",
+      "settings": {
+        "background": "#938067",
+        "heading": "¿Ya sabes qué necesitas? Cotiza hoy y te confirmamos mañana.",
+        "button_label": "Solicitar cuenta mayorista",
+        "button_link": "/pages/mayoreo#cuenta",
+        "button2_label": "Hablar con un ejecutivo",
+        "button2_link": "https://wa.me/525500000000"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "cifras",
+    "giros",
+    "escala",
+    "catalogo",
+    "cotizador",
+    "proceso",
+    "porque",
+    "casos",
+    "cuenta",
+    "faq",
+    "cierre"
+  ]
+}

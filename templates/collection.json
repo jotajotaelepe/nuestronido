@@ -37,42 +37,23 @@
           },
           "blocks": {}
         },
-        "text_twGGkJ": {
-          "type": "text",
-          "name": "t:names.description",
-          "settings": {
-            "text": "{{ closest.collection.description }}",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
         "nn_breadcrumb": {
           "type": "custom-liquid",
           "settings": {
             "custom_liquid": "<nav class=\"nn-breadcrumb nn-meta\" aria-label=\"Ruta\"><a href=\"/\">Inicio</a> / <a href=\"/collections/all\">Explora por espacio</a> / <span>{{ collection.title }}</span></nav>"
+          }
+        },
+        "nn_intro": {
+          "type": "custom-liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"nn-plp-intro\"><div class=\"nn-plp-intro__text rte\">{{ collection.description }}</div>{%- capture nn_map -%}comedor: Mesas=mesas-de-comedor, Sillas=sillas-de-comedor, Bancas=bancas, Sets de comedor=paquete-comedor\nsala: Sofás y sillones=sillones-y-sofas, Sala completa=paquete-sala\nmesas: De comedor=mesas-de-comedor, Escritorios=escritorios\nsillas: De comedor=sillas-de-comedor, Bancos altos=bancos-altos, Bancas=bancas, De oficina=sillas-de-oficina\noficina: Escritorios=escritorios, Sillas de oficina=sillas-de-oficina\npaquetes: Comedor=paquete-comedor, Sala=paquete-sala, Recámara=paquete-recamara{%- endcapture -%}{%- render 'nn-collection-chips', map: nn_map -%}</div>"
           }
         }
       },
       "block_order": [
         "nn_breadcrumb",
         "text_tqQTNE",
-        "text_twGGkJ"
+        "nn_intro"
       ],
       "name": "t:names.heading",
       "settings": {
@@ -144,7 +125,7 @@
             "card-gallery": {
               "type": "_product-card-gallery",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "portrait",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -262,10 +243,70 @@
         "padding-block-start": 0,
         "padding-block-end": 32
       }
+    },
+    "nn_sets": {
+      "type": "nn-cards",
+      "settings": {
+        "heading": "¿Prefieres el comedor completo?",
+        "text": "Mesa + sillas ya combinadas, un solo envío y mejor precio que comprarlo por separado.",
+        "centered": true,
+        "background": "#F3EFA8",
+        "style": "filled",
+        "columns": 3,
+        "image_ratio": "landscape",
+        "link_style": "button",
+        "only_on": "comedor, mesas-de-comedor, sillas-de-comedor, bancas"
+      },
+      "blocks": {
+        "set_1": {
+          "type": "card",
+          "settings": {
+            "product": "comedor-nido-para-4",
+            "title": "Comedor 4 personas",
+            "price_note": "· 18 MSI",
+            "savings": "Ahorras $1,200",
+            "link_label": "Ver set"
+          }
+        },
+        "set_2": {
+          "type": "card",
+          "settings": {
+            "product": "set-nido",
+            "title": "Comedor 6 personas",
+            "price_note": "· 18 MSI",
+            "savings": "Ahorras $1,650",
+            "link_label": "Ver set"
+          }
+        },
+        "set_3": {
+          "type": "card",
+          "settings": {
+            "product": "comedor-tapete-centro",
+            "title": "Comedor + tapete + centro",
+            "price_note": "· 18 MSI",
+            "savings": "Ahorras $2,100",
+            "link_label": "Ver set"
+          }
+        }
+      },
+      "block_order": [
+        "set_1",
+        "set_2",
+        "set_3"
+      ]
+    },
+    "nn_guide": {
+      "type": "nn-guide",
+      "settings": {
+        "text": "<p>Regla rápida: deja al menos 75 cm entre la orilla de la mesa y la pared para que una silla pueda salir sin chocar. Para 4 personas, una mesa de 120×80 cm es el mínimo cómodo; para 6, busca 160×90 cm.</p><p>Cada ficha de producto incluye el esquema con el espacio libre que necesitas alrededor, para que confirmes que cabe antes de comprar.</p>",
+        "button_link": "shopify://pages/atencion"
+      }
     }
   },
   "order": [
     "section",
-    "main"
+    "main",
+    "nn_sets",
+    "nn_guide"
   ]
 }

@@ -1,0 +1,227 @@
+{
+  "sections": {
+    "hero": {
+      "type": "nn-page-hero",
+      "settings": {
+        "background": "#FFFFFF",
+        "eyebrow": "Acerca de Nuestro Nido",
+        "heading": "Creemos que tu primer espacio merece muebles que te gusten hoy, no algún día.",
+        "fallback_asset": "nn-demo-banner-sofa.jpg",
+        "image": "shopify://shop_images/3b1522f786cf9e2653a2a324badbaca0.jpg"
+      }
+    },
+    "statement": {
+      "type": "nn-statement",
+      "settings": {
+        "background": "#F3EFA8",
+        "show_isotipo": true,
+        "heading": "Un nido no se hereda. Se arma.",
+        "text": "<p>La generación que hoy está amueblando su primer departamento no está comprando para siempre. Está resolviendo los próximos tres años: el cuarto que renta, el estudio que comparte, el depa que va a dejar cuando cambie de ciudad. Eso no es conformarse. Es otra forma de habitar.</p><p>Nuestro Nido existe para esa etapa. Muebles que caben, que se arman solos, que cuestan lo que sí puedes pagar y que se ven como quieres que se vea tu espacio hoy.</p>"
+      }
+    },
+    "historia": {
+      "type": "nn-media-text",
+      "settings": {
+        "background": "#FFFFFF",
+        "fallback_asset": "nn-demo-mesa-nido.jpg",
+        "image_side": "left",
+        "eyebrow": "Nuestra historia",
+        "heading": "Cómo empezó",
+        "text": "<p>Empezamos vendiendo comedores en marketplace, resolviendo el problema más específico que encontramos: nadie hacía mesas pensadas para departamentos de menos de 60 metros. Las que cabían se veían baratas y las que se veían bien no cabían.</p><p>De ahí salió todo lo demás. Cada categoría que abrimos empieza igual: encontramos dónde la gente se está atorando, y diseñamos la pieza que resuelve exactamente eso.</p><p>Hoy amueblamos departamentos completos, propiedades de renta corta y negocios que están arrancando — con el mismo criterio del primer día.</p>",
+        "image": "shopify://shop_images/bb0a82b0cdb9a2a540cb5705c61e860a.png"
+      }
+    },
+    "criterios": {
+      "type": "nn-features",
+      "settings": {
+        "layout": "cards",
+        "background": "#FAF8E1",
+        "heading": "Cómo elegimos lo que vendemos",
+        "text": "Si una pieza no pasa las tres, no entra al catálogo."
+      },
+      "blocks": {
+        "c1": {
+          "type": "feature",
+          "settings": {
+            "title": "Cabe de verdad",
+            "text": "<p>Medimos cada pieza en departamentos reales, no en render. Si necesita más espacio libre del que la mayoría tiene, la rechazamos o publicamos el esquema exacto para que decidas tú.</p>"
+          }
+        },
+        "c2": {
+          "type": "feature",
+          "settings": {
+            "title": "Aguanta el uso real",
+            "text": "<p>Probamos cubiertas con humedad, herrajes con ciclos de apertura y telas con limpieza repetida. Lo que no sobrevive el año, no lo vendemos.</p>"
+          }
+        },
+        "c3": {
+          "type": "feature",
+          "settings": {
+            "title": "El precio es el precio",
+            "text": "<p>Sin costo de envío escondido, sin “desde” que nunca existe. El número que ves en la ficha es el que pagas, con IVA y con las opciones de meses ya calculadas.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "cita": {
+      "type": "nn-quote",
+      "settings": {
+        "background": "#938067",
+        "quote": "“Si tú tienes claro cómo quieres vivir, nosotros tenemos el compromiso de que tus muebles no sea el obstáculo.”"
+      }
+    },
+    "compromiso": {
+      "type": "nn-features",
+      "settings": {
+        "layout": "lines",
+        "background": "#FFFFFF",
+        "heading": "Nuestro compromiso después de la venta",
+        "text": "La marca no vale por el logo en el sillón. Vale por lo que pasa cuando algo sale mal."
+      },
+      "blocks": {
+        "k1": {
+          "type": "feature",
+          "settings": {
+            "title": "Garantía de 12 meses",
+            "text": "<p>En estructura y herrajes de todo el catálogo.</p>"
+          }
+        },
+        "k2": {
+          "type": "feature",
+          "settings": {
+            "title": "Refacciones a la venta",
+            "text": "<p>Piezas sueltas disponibles por años, no solo en garantía.</p>"
+          }
+        },
+        "k3": {
+          "type": "feature",
+          "settings": {
+            "title": "Manual que se entiende",
+            "text": "<p>Instrucciones ilustradas y video de armado en cada ficha.</p>"
+          }
+        },
+        "k4": {
+          "type": "feature",
+          "settings": {
+            "title": "30 días para devolver",
+            "text": "<p>Si no cupo o no era lo que esperabas, se recoge sin costo.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4"
+      ]
+    },
+    "equipo": {
+      "type": "nn-team",
+      "settings": {
+        "background": "#FAF8E1",
+        "heading": "Quién está detrás",
+        "text": "Un equipo chico que responde el WhatsApp, prueba los muebles antes de subirlos y contesta las reseñas."
+      },
+      "blocks": {
+        "p1": {
+          "type": "person",
+          "settings": {
+            "area": "Diseño de producto",
+            "name": "Nombre · Rol",
+            "fallback_asset": "nn-demo-set-nido.jpg",
+            "image": "shopify://shop_images/3d41a473e0690e5813ba8ac36db9444f.jpg"
+          }
+        },
+        "p2": {
+          "type": "person",
+          "settings": {
+            "area": "Logística y entregas",
+            "name": "Nombre · Rol",
+            "fallback_asset": "nn-demo-sofa-alba.jpg",
+            "image": "shopify://shop_images/4d114ce3935abd7e6bf279d8cf3491da.jpg"
+          }
+        },
+        "p3": {
+          "type": "person",
+          "settings": {
+            "area": "Atención a cliente",
+            "name": "Nombre · Rol",
+            "fallback_asset": "nn-demo-desayunador.jpg",
+            "image": "shopify://shop_images/6506ebf416278c9b73b0e0b250bf0089.jpg"
+          }
+        },
+        "p4": {
+          "type": "person",
+          "settings": {
+            "area": "Taller y control de calidad",
+            "name": "Nombre · Rol",
+            "fallback_asset": "nn-demo-mesa-luna.jpg",
+            "image": "shopify://shop_images/4d5f239a060a15bb2ab0d18ab4648cf7.png"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    },
+    "canales": {
+      "type": "nn-channels",
+      "settings": {
+        "background": "#FFFFFF",
+        "heading": "También nos encuentras en",
+        "button_label": "Explora el catálogo completo",
+        "button_link": "/collections/all"
+      },
+      "blocks": {
+        "m1": {
+          "type": "channel",
+          "settings": {
+            "label": "Mercado Libre"
+          }
+        },
+        "m2": {
+          "type": "channel",
+          "settings": {
+            "label": "Amazon México"
+          }
+        },
+        "m3": {
+          "type": "channel",
+          "settings": {
+            "label": "Showroom CDMX"
+          }
+        },
+        "m4": {
+          "type": "channel",
+          "settings": {
+            "label": "Instagram"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "statement",
+    "historia",
+    "criterios",
+    "cita",
+    "compromiso",
+    "equipo",
+    "canales"
+  ]
+}

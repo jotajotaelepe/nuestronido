@@ -1,0 +1,25 @@
+{%- comment -%}
+  Centered brand statement on a color band (Figma About: isotipo + "Un nido no se hereda. Se arma.").
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="nn-statement nn-section-spacing" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-wrap nn-statement__inner">
+    {%- if s.show_isotipo -%}{%- render 'nn-logo', variant: 'isotipo', class: 'nn-statement__isotipo' -%}{%- endif -%}
+    <h2 class="nn-statement__title">{{ s.heading }}</h2>
+    {%- if s.text != blank -%}<div class="nn-statement__text">{{ s.text }}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN · Declaración",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#F3EFA8" },
+    { "type": "checkbox", "id": "show_isotipo", "label": "Mostrar isotipo", "default": true },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Un nido no se hereda. Se arma." },
+    { "type": "richtext", "id": "text", "label": "Texto" }
+  ],
+  "presets": [{ "name": "NN · Declaración" }]
+}
+{% endschema %}
