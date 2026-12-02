@@ -1,0 +1,97 @@
+{%- comment -%}
+  PDP detail tabs (Figma PDP): Descripción · Especificaciones · Medidas y esquema · Materiales y cuidado ·
+  Envíos y devoluciones · Reseñas. "Descripción" = "La historia" (title from nido.historia, else the setting)
+  + product description + spec table. Specs come from the product metafield nido.especificaciones
+  (one "Etiqueta: valor" per line), falling back to the section's spec blocks.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign nn_specs = product.metafields.nido.especificaciones.value
+  assign nn_care = product.metafields.nido.cuidado.value | default: s.care
+  assign nn_story = product.metafields.nido.historia.value | default: s.story_title
+  assign nn_rating_count = product.metafields.nido.rating_count.value
+-%}
+{%- capture nn_table -%}
+  <table class="nn-specs">
+    <tbody>
+      {%- if nn_specs != blank -%}
+        {%- assign nn_rows = nn_specs | newline_to_br | split: '<br />' -%}
+        {%- for r in nn_rows -%}
+          {%- assign rr = r | strip -%}
+          {%- if rr != blank -%}
+            {%- assign k = rr | split: ':' | first -%}
+            {%- assign v = rr | remove_first: k | remove_first: ':' -%}
+            <tr><th scope="row">{{ k | strip }}</th><td>{{ v | strip }}</td></tr>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          <tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.label }}</th><td>{{ block.settings.value }}</td></tr>
+        {%- endfor -%}
+        {%- if product.selected_or_first_available_variant.sku != blank -%}
+          <tr><th scope="row">SKU</th><td>{{ product.selected_or_first_available_variant.sku }}</td></tr>
+        {%- endif -%}
+      {%- endif -%}
+    </tbody>
+  </table>
+{%- endcapture -%}
+<section class="nn-pdp-details" id="descripcion">
+  <div class="nn-wrap">
+    <nn-tabs class="nn-tabs">
+      <div class="nn-tabs__list" role="tablist" aria-label="Detalles del producto">
+        <button type="button" role="tab" aria-selected="true" aria-controls="nn-tab-desc-{{ section.id }}">Descripción</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="nn-tab-spec-{{ section.id }}">Especificaciones</button>
+        <a href="#medidas" class="nn-tabs__link">Medidas y esquema</a>
+        <button type="button" role="tab" aria-selected="false" aria-controls="nn-tab-care-{{ section.id }}">Materiales y cuidado</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="nn-tab-ship-{{ section.id }}">Envíos y devoluciones</button>
+        <a href="#nn-reviews" class="nn-tabs__link">Reseñas{% if nn_rating_count %} ({{ nn_rating_count }}){% endif %}</a>
+      </div>
+      <div class="nn-tabs__panel nn-pdp-details__grid" role="tabpanel" id="nn-tab-desc-{{ section.id }}">
+        <div class="nn-pdp-details__story">
+          <p class="nn-eyebrow">{{ s.story_eyebrow }}</p>
+          {%- if nn_story != blank -%}<h2 class="nn-pdp-details__title">{{ nn_story }}</h2>{%- endif -%}
+          <div class="nn-pdp-details__text">{{ product.description }}</div>
+        </div>
+        <div class="nn-pdp-details__card">{{ nn_table }}</div>
+      </div>
+      <div class="nn-tabs__panel" role="tabpanel" id="nn-tab-spec-{{ section.id }}" hidden>
+        <div class="nn-pdp-details__card nn-pdp-details__card--wide">{{ nn_table }}</div>
+      </div>
+      <div class="nn-tabs__panel nn-pdp-details__rte" role="tabpanel" id="nn-tab-care-{{ section.id }}" hidden>{{ nn_care }}</div>
+      <div class="nn-tabs__panel nn-pdp-details__rte" role="tabpanel" id="nn-tab-ship-{{ section.id }}" hidden>{{ s.shipping }}</div>
+    </nn-tabs>
+  </div>
+</section>
+
+<script>
+  if (!customElements.get('nn-tabs')) {
+    customElements.define('nn-tabs', class extends HTMLElement {
+      connectedCallback() {
+        const tabs = [...this.querySelectorAll('[role=tab]')];
+        tabs.forEach((tab) => tab.addEventListener('click', () => {
+          tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', on); this.querySelector('#' + t.getAttribute('aria-controls')).hidden = !on; });
+        }));
+      }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "NN · Detalles del producto",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "story_eyebrow", "label": "Antetítulo", "default": "La historia" },
+    { "type": "text", "id": "story_title", "label": "Título (si el producto no tiene nido.historia)" },
+    { "type": "richtext", "id": "care", "label": "Materiales y cuidado (si el producto no tiene nido.cuidado)" },
+    { "type": "richtext", "id": "shipping", "label": "Envíos y devoluciones" }
+  ],
+  "blocks": [
+    { "type": "spec", "name": "Especificación", "settings": [
+      { "type": "text", "id": "label", "label": "Etiqueta" },
+      { "type": "text", "id": "value", "label": "Valor" }
+    ] }
+  ],
+  "max_blocks": 12
+}
+{% endschema %}

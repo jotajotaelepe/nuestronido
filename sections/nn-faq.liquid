@@ -1,0 +1,41 @@
+{%- comment -%} FAQ (Figma AirBNB, Atención, Mayoreo): title column + accordion of <details>, first one open. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section id="{{ s.anchor | default: section.id }}" class="nn-faq nn-section-spacing" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-wrap nn-faq__grid">
+    <div class="nn-faq__head">
+      <h2 class="nn-section-head__title">{{ s.heading }}</h2>
+      {%- if s.link_label != blank -%}<a class="nn-card__link" href="{{ s.link | default: '#' }}">{{ s.link_label }}</a>{%- endif -%}
+    </div>
+    <div class="nn-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="nn-faq__item" {% if forloop.first and s.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question }}<span class="nn-faq__icon" aria-hidden="true"></span></summary>
+          <div class="nn-faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN · Preguntas frecuentes",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#FFFFFF" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Preguntas frecuentes" },
+    { "type": "text", "id": "link_label", "label": "Enlace bajo el título" },
+    { "type": "url", "id": "link", "label": "Destino del enlace" },
+    { "type": "checkbox", "id": "open_first", "label": "Primera abierta", "default": true },
+    { "type": "text", "id": "anchor", "label": "Ancla (id)" }
+  ],
+  "blocks": [
+    { "type": "question", "name": "Pregunta", "settings": [
+      { "type": "text", "id": "question", "label": "Pregunta" },
+      { "type": "richtext", "id": "answer", "label": "Respuesta" }
+    ] }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "NN · Preguntas frecuentes" }]
+}
+{% endschema %}

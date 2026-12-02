@@ -1,0 +1,51 @@
+{%- comment -%} "Guía rápida" (Figma PLP Comedor): text + green button left, clearance diagram right. Limited to some collections. {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign nn_show = true
+  if s.only_on != blank
+    assign nn_show = false
+    assign nn_handles = s.only_on | split: ','
+    for h in nn_handles
+      assign hh = h | strip
+      if hh == collection.handle
+        assign nn_show = true
+      endif
+    endfor
+  endif
+-%}
+{%- if nn_show -%}
+<section class="nn-guide nn-section-spacing" style="--nn-section-bg: {{ s.background }};">
+  <div class="nn-wrap nn-guide__grid">
+    <div>
+      {%- if s.eyebrow != blank -%}<p class="nn-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="nn-guide__title">{{ s.heading }}</h2>
+      <div class="nn-form__text">{{ s.text }}</div>
+      {%- if s.button_label != blank -%}<a class="nn-button nn-button--primary" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a>{%- endif -%}
+    </div>
+    <figure class="nn-guide__art">
+      {%- render 'nn-diagram', variant: 'clearance', label: s.table_label, clearance: s.clearance -%}
+      <figcaption>{{ s.caption }}</figcaption>
+    </figure>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "NN · Guía rápida",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Fondo", "default": "#FFFFFF" },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Guía rápida" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "¿Cómo elegir el comedor correcto para tu espacio?" },
+    { "type": "richtext", "id": "text", "label": "Texto" },
+    { "type": "text", "id": "button_label", "label": "Botón", "default": "Ver guía completa de medidas" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón" },
+    { "type": "text", "id": "table_label", "label": "Medida de la mesa", "default": "120 × 80 cm" },
+    { "type": "text", "id": "clearance", "label": "Espacio libre", "default": "75 cm libre" },
+    { "type": "text", "id": "caption", "label": "Pie", "default": "Esquema: mesa + espacio libre requerido" },
+    { "type": "text", "id": "only_on", "label": "Mostrar sólo en colecciones", "default": "comedor, mesas, mesas-de-comedor, sillas-de-comedor, paquete-comedor" }
+  ],
+  "presets": [{ "name": "NN · Guía rápida" }]
+}
+{% endschema %}

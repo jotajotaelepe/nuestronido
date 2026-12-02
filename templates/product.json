@@ -373,11 +373,74 @@
         "padding_top": 64,
         "padding_bottom": 64
       }
+    },
+    "nn_details": {
+      "type": "nn-pdp-details",
+      "settings": {
+        "story_eyebrow": "La historia",
+        "care": "<p>Cubierta de melamina de 18 mm resistente a humedad: se limpia con un trapo húmedo. Estructura de acero con pintura electrostática.</p><p>Garantía de 12 meses en estructura y herrajes, y refacciones a la venta por años, no sólo en garantía.</p>",
+        "shipping": "<p>Entregamos en 72 horas hábiles en CDMX y Zona Metropolitana, y de 5 a 7 días en el resto del país. El envío es gratis a partir de $2,999; abajo de ese monto es de $299.</p><p>Tienes 30 días para devolver: si no cupo o no era lo que esperabas, se recoge sin costo.</p>"
+      }
+    },
+    "nn_fit": {
+      "type": "nn-fit",
+      "settings": {}
+    },
+    "nn_lee": {
+      "type": "nn-cards",
+      "settings": {
+        "heading": "Antes de decidir, lee esto",
+        "background": "#F3EFA8",
+        "style": "plain",
+        "columns": 3,
+        "image_ratio": "landscape",
+        "link_style": "text"
+      },
+      "blocks": {
+        "a1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/6f16030efe0771154fc742657a27cead.png",
+            "eyebrow": "Guía · 4 min",
+            "title": "Cómo medir tu comedor antes de comprar",
+            "link_label": "Leer artículo →",
+            "link": "shopify://pages/atencion"
+          }
+        },
+        "a2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/661affccf362d3489b1fd7abe271c894.png",
+            "eyebrow": "Materiales · 5 min",
+            "title": "Melamina vs. madera sólida: qué conviene",
+            "link_label": "Leer artículo →",
+            "link": "shopify://pages/atencion"
+          }
+        },
+        "a3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/6c170cd0388ecfa79e15c988c6459728.png",
+            "eyebrow": "Cómo se hace · 3 min",
+            "title": "Armar tu mesa sin romper nada",
+            "link_label": "Leer artículo →",
+            "link": "shopify://pages/atencion"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3"
+      ]
     }
   },
   "order": [
     "main",
+    "nn_details",
+    "nn_fit",
     "nn_completa",
-    "nn_reviews"
+    "nn_reviews",
+    "nn_lee"
   ]
 }

@@ -1,0 +1,30 @@
+{%- comment -%} Stats band (Figma AirBNB + Mayoreo): taupe band, 4 big figures with a caption. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="nn-stats" style="--nn-section-bg: {{ s.background }}; --nn-stats-cols: {{ section.blocks.size | at_least: 1 }};">
+  <div class="nn-wrap">
+    <ul class="nn-stats__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="nn-stat" {{ block.shopify_attributes }}>
+          <span class="nn-stat__value">{{ block.settings.value }}</span>
+          <span class="nn-stat__label">{{ block.settings.label }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN · Cifras",
+  "tag": "div",
+  "settings": [{ "type": "color", "id": "background", "label": "Fondo", "default": "#938067" }],
+  "blocks": [
+    { "type": "stat", "name": "Cifra", "settings": [
+      { "type": "text", "id": "value", "label": "Cifra", "default": "72 hrs" },
+      { "type": "text", "id": "label", "label": "Texto", "default": "de la orden a la entrega en CDMX" }
+    ] }
+  ],
+  "max_blocks": 5,
+  "presets": [{ "name": "NN · Cifras" }]
+}
+{% endschema %}
